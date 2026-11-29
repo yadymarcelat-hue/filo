@@ -33,6 +33,7 @@ export default function Admin() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [editing, setEditing] = useState(null); // id | "new"
+  const [loadErr, setLoadErr] = useState("");
   const timer = useRef(null);
   const latest = useRef(null);
 
@@ -40,6 +41,8 @@ export default function Admin() {
     const r = await fetch("/api/admin/store", { cache: "no-store" });
     if (r.status === 401) return setAuth(false);
     const j = await r.json();
+    if (!r.ok) { setLoadErr(j.error || "No se pudo cargar el catálogo"); setAuth(true); return; }
+    setLoadErr("");
     setDb(j.db); setStore({ categories: j.categories, products: j.products, settings: j.settings || {} }); setAuth(true);
   }, []);
   useEffect(() => { load(); }, [load]);
@@ -84,6 +87,8 @@ export default function Admin() {
 
   if (auth === null) return <div className="adm-center">Cargando…</div>;
   if (!auth) return <Login onOk={load} />;
+  // Si no se pudo leer, no mostramos el admin vacío (guardar borraría lo que hay)
+  if (loadErr) return <div className="adm-center"><div className="adm-login"><h1>No se pudo cargar</h1><div className="adm-err" style={{ wordBreak: "break-word" }}>{loadErr}</div><button className="btn" onClick={load}>Reintentar</button></div></div>;
 
   const list = filtered(store);
   const catName = (id) => store.categories.find((c) => c.id === id)?.name || "Sin categoría";

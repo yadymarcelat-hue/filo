@@ -4,7 +4,11 @@ import { getStore, saveStore, hasDb } from "@/lib/store";
 export const dynamic = "force-dynamic";
 export async function GET() {
   if (!isAdmin()) return Response.json({ error: "auth" }, { status: 401 });
-  return Response.json({ ...(await getStore({ fresh: true })), db: hasDb() });
+  try {
+    return Response.json({ ...(await getStore({ fresh: true })), db: hasDb() });
+  } catch (e) {
+    return Response.json({ error: e.message }, { status: 500 });
+  }
 }
 export async function PUT(req) {
   if (!isAdmin()) return Response.json({ error: "auth" }, { status: 401 });
