@@ -16,12 +16,19 @@ async function resize(file, max = 1400) {
   return new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.85));
 }
 async function upload(file) {
-  const blob = await resize(file);
+  let blob;
+  try { blob = await resize(file); }
+  catch { if (file.size < 4 * 1024 * 1024) blob = file; else throw new Error("No pude leer esa foto. Prueba con otra (JPG o PNG)."); }
   const fd = new FormData(); fd.append("file", blob, "foto.jpg");
-  const r = await fetch("/api/admin/upload", { method: "POST", body: fd });
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error || "No se pudo subir la foto");
-  return j.url;
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 90000);
+  try {
+    const r = await fetch("/api/admin/upload", { method: "POST", body: fd, signal: ctrl.signal });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "No se pudo subir la foto");
+    return j.url;
+  } catch (e) {
+    throw new Error(e.name === "AbortError" ? "La foto tardó demasiado en subir. Revisa tu conexión e intenta de nuevo." : e.message);
+  } finally { clearTimeout(t); }
 }
 
 export default function Admin() {
@@ -251,7 +258,7 @@ function Banner({ store, update }) {
           ))}
           <label className="addph">＋<input type="file" accept="image/*" multiple hidden onChange={(e) => add([...e.target.files])} /></label>
         </div>
-        {busy && <div className="adm-help">Subiendo fotos…</div>}
+        {busy && <div className="adm-help"><span className="spin sm" /> Subiendo fotos… espera un momento</div>}
         {err && <div className="adm-err">{err}</div>}
       </div>
     </main>
@@ -298,30 +305,38 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
     id: "", name: "", price: "", category: store.categories[0]?.id || "", description: "",
     colors: [], extraImages: [], soldOut: false, hidden: false, featured: false,
   });
-  const [busy, setBusy] = useState(false);
+  const [up, setUp] = useState(null); // { done, total, mode, index }
+  const busy = !!up;
   const [err, setErr] = useState("");
+  const footRef = useRef(null);
+  const showErr = (m) => { setErr(m); setTimeout(() => footRef.current?.scrollIntoView({ block: "end", behavior: "smooth" }), 50); };
   const set = (k, v) => setP((x) => ({ ...x, [k]: v }));
   const setColor = (i, k, v) => setP((x) => { const c = [...x.colors]; c[i] = { ...c[i], [k]: v }; return { ...x, colors: c }; });
 
   async function addPhotos(files, mode, index) {
-    setBusy(true); setErr("");
+    if (!files.length) return;
+    setErr("");
+    let done = 0;
+    setUp({ done, total: files.length, mode, index });
     try {
       for (const f of files) {
         const url = await upload(f);
+        done += 1; setUp({ done, total: files.length, mode, index });
         if (mode === "color") setColor(index, "image", url);
         else if (mode === "newcolor") setP((x) => ({ ...x, colors: [...x.colors, { name: "", image: url, soldOut: false }] }));
         else setP((x) => ({ ...x, extraImages: [...(x.extraImages || []), url] }));
       }
-    } catch (e) { setErr(e.message); }
-    setBusy(false);
+    } catch (e) { showErr(e.message); }
+    setUp(null);
   }
+  const pick = (e, mode, index) => { const fs = [...e.target.files]; e.target.value = ""; addPhotos(mode === "color" ? fs.slice(0, 1) : fs, mode, index); };
 
   function save() {
-    if (!p.name.trim()) return setErr("Escribe el nombre del producto.");
-    if (!Number(p.price)) return setErr("Escribe el precio.");
-    if (!p.category) return setErr("Elige una categoría. Si no tienes ninguna, créala primero en la pestaña Categorías.");
-    if (!p.colors.length) return setErr("Agrega al menos un color.");
-    if (p.colors.some((c) => !c.name.trim())) return setErr("Cada color necesita un nombre.");
+    if (!p.name.trim()) return showErr("Escribe el nombre del producto.");
+    if (!Number(p.price)) return showErr("Escribe el precio.");
+    if (!p.category) return showErr("Elige una categoría. Si no tienes ninguna, créala primero en la pestaña Categorías.");
+    if (!p.colors.length) return showErr("Agrega al menos un color.");
+    if (p.colors.some((c) => !c.name.trim())) return showErr("Cada color necesita un nombre.");
     let out = { ...p, name: p.name.trim(), price: Number(String(p.price).replace(/\D/g, "")), colors: p.colors.map((c) => ({ ...c, name: c.name.trim() })) };
     if (isNew) {
       let id = slugify(out.name); const base = id; let n = 2;
@@ -357,8 +372,8 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
               {p.colors.map((c, i) => (
                 <li key={i}>
                   <label className="ephoto" title="Cambiar foto">
-                    {c.image ? <img src={c.image} alt="" /> : <span>＋ Foto</span>}
-                    <input type="file" accept="image/*" hidden onChange={(e) => e.target.files[0] && addPhotos([e.target.files[0]], "color", i)} />
+                    {up?.mode === "color" && up.index === i ? <span className="spin" aria-label="Subiendo" /> : c.image ? <img src={c.image} alt="" /> : <span>＋ Foto</span>}
+                    <input type="file" accept="image/*" hidden disabled={busy} onChange={(e) => pick(e, "color", i)} />
                   </label>
                   <input value={c.name} onChange={(e) => setColor(i, "name", e.target.value)} placeholder="Nombre del color" />
                   <label className="check"><input type="checkbox" checked={!!c.soldOut} onChange={(e) => setColor(i, "soldOut", e.target.checked)} /> Agotado</label>
@@ -368,9 +383,12 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
                   </div>
                 </li>
               ))}
+              {up?.mode === "newcolor" && Array.from({ length: up.total - up.done }).map((_, k) => (
+                <li key={"up" + k} className="uploading"><span className="ephoto"><span className="spin" /></span><span className="adm-help">Subiendo foto…</span></li>
+              ))}
             </ul>
             <div className="adm-add">
-              <label className="btn ghost sm">＋ Color con foto<input type="file" accept="image/*" multiple hidden onChange={(e) => addPhotos([...e.target.files], "newcolor")} /></label>
+              <label className={"btn ghost sm" + (busy ? " dis" : "")}>＋ Color con foto<input type="file" accept="image/*" multiple hidden disabled={busy} onChange={(e) => pick(e, "newcolor")} /></label>
               <button type="button" className="btn ghost sm" onClick={() => setP((x) => ({ ...x, colors: [...x.colors, { name: "", image: "", soldOut: false }] }))}>＋ Color sin foto</button>
             </div>
           </div>
@@ -381,7 +399,8 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
               {(p.extraImages || []).map((src, i) => (
                 <div key={src}><img src={src} alt="" /><button type="button" onClick={() => set("extraImages", p.extraImages.filter((_, k) => k !== i))} aria-label="Quitar foto">×</button></div>
               ))}
-              <label className="addph">＋<input type="file" accept="image/*" multiple hidden onChange={(e) => addPhotos([...e.target.files], "extra")} /></label>
+              {up?.mode === "extra" && Array.from({ length: up.total - up.done }).map((_, k) => <div key={"up" + k} className="addph"><span className="spin" /></div>)}
+              <label className="addph">＋<input type="file" accept="image/*" multiple hidden disabled={busy} onChange={(e) => pick(e, "extra")} /></label>
             </div>
           </div>
 
@@ -390,14 +409,17 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
             <label className="check"><input type="checkbox" checked={!!p.soldOut} onChange={(e) => set("soldOut", e.target.checked)} /> Producto agotado (todos los colores)</label>
             <label className="check"><input type="checkbox" checked={!!p.hidden} onChange={(e) => set("hidden", e.target.checked)} /> Ocultar de la tienda</label>
           </div>
-          {busy && <div className="adm-help">Subiendo foto…</div>}
-          {err && <div className="adm-err">{err}</div>}
         </div>
-        <div className="adm-sheet-foot">
+        <div className="adm-sheet-foot" ref={footRef}>
+          {(busy || err) && (
+            <div className={"foot-msg" + (err && !busy ? " bad" : "")} role="status" aria-live="polite">
+              {busy ? <><span className="spin sm" /> Subiendo foto {Math.min(up.done + 1, up.total)} de {up.total}… espera un momento</> : err}
+            </div>
+          )}
           {!isNew && <button className="btn ghost sm danger" onClick={() => confirm(`¿Borrar "${p.name}" para siempre? Si solo quieres sacarlo un tiempo, usa "Ocultar".`) && onDelete(p.id)}>Borrar</button>}
           <span style={{ flex: 1 }} />
           <button className="btn ghost" onClick={onClose}>Cancelar</button>
-          <button className="btn clay" onClick={save} disabled={busy}>{isNew ? "Crear producto" : "Guardar"}</button>
+          <button className="btn clay" onClick={save} disabled={busy}>{busy ? "Subiendo fotos…" : isNew ? "Crear producto" : "Guardar"}</button>
         </div>
       </div>
     </div>
