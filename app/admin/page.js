@@ -1,0 +1,346 @@
+"use client";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { money, slugify, colorHex } from "@/lib/site";
+import "./admin.css";
+
+const isOut = (p) => p.soldOut || !p.colors.length || p.colors.every((c) => c.soldOut);
+
+async function resize(file, max = 1400) {
+  const img = await new Promise((ok, bad) => {
+    const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file);
+  });
+  const k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.85));
+}
+async function upload(file) {
+  const blob = await resize(file);
+  const fd = new FormData(); fd.append("file", blob, "foto.jpg");
+  const r = await fetch("/api/admin/upload", { method: "POST", body: fd });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || "No se pudo subir la foto");
+  return j.url;
+}
+
+export default function Admin() {
+  const [auth, setAuth] = useState(null); // null = cargando
+  const [store, setStore] = useState(null);
+  const [db, setDb] = useState(true);
+  const [tab, setTab] = useState("productos");
+  const [status, setStatus] = useState("");
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("");
+  const [editing, setEditing] = useState(null); // id | "new"
+  const timer = useRef(null);
+  const latest = useRef(null);
+
+  const load = useCallback(async () => {
+    const r = await fetch("/api/admin/store", { cache: "no-store" });
+    if (r.status === 401) return setAuth(false);
+    const j = await r.json();
+    setDb(j.db); setStore({ categories: j.categories, products: j.products }); setAuth(true);
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const persist = useCallback((next) => {
+    latest.current = next;
+    setStatus("Guardando…");
+    clearTimeout(timer.current);
+    timer.current = setTimeout(async () => {
+      try {
+        const r = await fetch("/api/admin/store", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(latest.current) });
+        const j = await r.json();
+        if (r.status === 401) { setAuth(false); return; }
+        if (!r.ok) throw new Error(j.error);
+        setStatus("Guardado ✓");
+        setTimeout(() => setStatus((s) => (s === "Guardado ✓" ? "" : s)), 1800);
+      } catch (e) { setStatus("⚠️ No se guardó: " + e.message); }
+    }, 450);
+  }, []);
+
+  const update = (fn) => setStore((s) => { const n = fn(structuredClone(s)); persist(n); return n; });
+  const updProduct = (id, fn) => update((s) => { const p = s.products.find((x) => x.id === id); if (p) fn(p, s); return s; });
+
+  function move(id, dir) {
+    update((s) => {
+      const vis = filtered(s).map((p) => p.id);
+      const i = vis.indexOf(id);
+      const j = dir === "top" ? 0 : i + dir;
+      if (i < 0 || j < 0 || j >= vis.length || i === j) return s;
+      const from = s.products.findIndex((p) => p.id === id);
+      const [item] = s.products.splice(from, 1);
+      const targetId = vis[j];
+      let to = s.products.findIndex((p) => p.id === targetId);
+      if (dir === 1) to += 1;
+      s.products.splice(to, 0, item);
+      return s;
+    });
+  }
+
+  const filtered = (s) => s.products.filter((p) =>
+    (!cat || p.category === cat) && (!q || slugify(p.name).includes(slugify(q))));
+
+  if (auth === null) return <div className="adm-center">Cargando…</div>;
+  if (!auth) return <Login onOk={load} />;
+
+  const list = filtered(store);
+  const catName = (id) => store.categories.find((c) => c.id === id)?.name || "Sin categoría";
+
+  return (
+    <div className="adm">
+      <header className="adm-top">
+        <div className="adm-brand"><img src="/marca/filo-logo.svg" alt="Filo" /> <span>Admin</span></div>
+        <div className="adm-status" aria-live="polite">{status}</div>
+        <div className="adm-actions">
+          <a className="btn ghost sm" href="/" target="_blank">Ver tienda</a>
+          <button className="btn ghost sm" onClick={async () => { await fetch("/api/admin/logout", { method: "POST" }); setAuth(false); }}>Salir</button>
+        </div>
+      </header>
+      {!db && <div className="adm-warn">Modo de prueba: los cambios se guardan solo en este computador. En Vercel se guardan en Supabase.</div>}
+
+      <div className="adm-tabs">
+        <button className={tab === "productos" ? "on" : ""} onClick={() => setTab("productos")}>Productos <em>{store.products.length}</em></button>
+        <button className={tab === "categorias" ? "on" : ""} onClick={() => setTab("categorias")}>Categorías <em>{store.categories.length}</em></button>
+        <span style={{ flex: 1 }} />
+        {tab === "productos" && <button className="btn clay sm" onClick={() => setEditing("new")}>＋ Nuevo producto</button>}
+      </div>
+
+      {tab === "productos" && (
+        <main className="adm-main">
+          <div className="adm-filters">
+            <input type="search" placeholder="Buscar producto…" value={q} onChange={(e) => setQ(e.target.value)} />
+            <select value={cat} onChange={(e) => setCat(e.target.value)}>
+              <option value="">Todas las categorías</option>
+              {store.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </div>
+          <p className="adm-help">Toca un color para agotarlo o volver a activarlo. Usa las flechas para cambiar el orden en la tienda.</p>
+          <ul className="adm-list">
+            {list.map((p, idx) => {
+              const out = isOut(p);
+              return (
+                <li key={p.id} className={"adm-row" + (out ? " out" : "") + (p.hidden ? " hid" : "")}>
+                  <div className="adm-order">
+                    <button title="Llevar al inicio" disabled={idx === 0} onClick={() => move(p.id, "top")}>⤒</button>
+                    <button title="Subir" disabled={idx === 0} onClick={() => move(p.id, -1)}>↑</button>
+                    <button title="Bajar" disabled={idx === list.length - 1} onClick={() => move(p.id, 1)}>↓</button>
+                  </div>
+                  <img className="adm-thumb" src={p.colors[0]?.image || p.extraImages?.[0] || "/marca/filo-logo.svg"} alt="" />
+                  <div className="adm-body">
+                    <div className="adm-name">
+                      <b>{p.name}</b>
+                      {p.hidden && <span className="tag">Oculto</span>}
+                      {p.featured && <span className="tag clay">En banner</span>}
+                      {out && <span className="tag dark">Agotado</span>}
+                    </div>
+                    <div className="adm-sub">{money(p.price)} · {catName(p.category)}</div>
+                    <div className="adm-colors">
+                      {p.colors.map((c, i) => (
+                        <button key={i} className={"cchip" + (c.soldOut ? " off" : "")} onClick={() => updProduct(p.id, (x) => { x.colors[i].soldOut = !x.colors[i].soldOut; })} title={c.soldOut ? "Agotado: toca para activar" : "Disponible: toca para agotar"}>
+                          <span className="cdot" style={{ background: colorHex(c.name) }} />{c.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="adm-btns">
+                    {p.soldOut
+                      ? <button className="btn sm" onClick={() => updProduct(p.id, (x) => { x.soldOut = false; })}>Reactivar</button>
+                      : <button className="btn ghost sm" onClick={() => updProduct(p.id, (x) => { x.soldOut = true; })}>Agotar todo</button>}
+                    <button className="btn ghost sm" onClick={() => setEditing(p.id)}>Editar</button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {!list.length && <p className="adm-help">No hay productos con ese filtro.</p>}
+        </main>
+      )}
+
+      {tab === "categorias" && <Categories store={store} update={update} />}
+
+      {editing && (
+        <Editor
+          key={editing}
+          store={store}
+          product={editing === "new" ? null : store.products.find((p) => p.id === editing)}
+          onClose={() => setEditing(null)}
+          onSave={(prod, isNew) => {
+            update((s) => {
+              if (isNew) s.products.unshift(prod);
+              else s.products = s.products.map((p) => (p.id === prod.id ? prod : p));
+              return s;
+            });
+            setEditing(null);
+          }}
+          onDelete={(id) => { update((s) => { s.products = s.products.filter((p) => p.id !== id); return s; }); setEditing(null); }}
+        />
+      )}
+    </div>
+  );
+}
+
+function Login({ onOk }) {
+  const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
+  return (
+    <div className="adm-center">
+      <form className="adm-login" onSubmit={async (e) => {
+        e.preventDefault(); setBusy(true); setErr("");
+        const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
+        setBusy(false);
+        if (r.ok) onOk(); else setErr("Contraseña incorrecta");
+      }}>
+        <img src="/marca/filo-logo.svg" alt="Filo" />
+        <h1>Administrar tienda</h1>
+        <input type="password" placeholder="Contraseña" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
+        {err && <div className="adm-err">{err}</div>}
+        <button className="btn" disabled={busy || !pw}>{busy ? "Entrando…" : "Entrar"}</button>
+      </form>
+    </div>
+  );
+}
+
+function Categories({ store, update }) {
+  const [name, setName] = useState("");
+  const count = (id) => store.products.filter((p) => p.category === id).length;
+  return (
+    <main className="adm-main narrow">
+      <p className="adm-help">Las categorías aparecen como botones en la tienda, en este orden. Las que no tienen productos no se muestran.</p>
+      <ul className="adm-cats">
+        {store.categories.map((c, i) => (
+          <li key={c.id}>
+            <div className="adm-order">
+              <button disabled={i === 0} onClick={() => update((s) => { const [x] = s.categories.splice(i, 1); s.categories.splice(i - 1, 0, x); return s; })}>↑</button>
+              <button disabled={i === store.categories.length - 1} onClick={() => update((s) => { const [x] = s.categories.splice(i, 1); s.categories.splice(i + 1, 0, x); return s; })}>↓</button>
+            </div>
+            <input defaultValue={c.name} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== c.name) update((s) => { s.categories[i].name = v; return s; }); }} />
+            <span className="adm-sub">{count(c.id)} productos</span>
+            <button className="btn ghost sm" onClick={() => {
+              if (count(c.id)) return alert(`Primero mueve los ${count(c.id)} productos de "${c.name}" a otra categoría.`);
+              if (confirm(`¿Borrar la categoría "${c.name}"?`)) update((s) => { s.categories.splice(i, 1); return s; });
+            }}>Borrar</button>
+          </li>
+        ))}
+      </ul>
+      <form className="adm-addcat" onSubmit={(e) => {
+        e.preventDefault(); const v = name.trim(); if (!v) return;
+        let id = slugify(v); while (store.categories.some((c) => c.id === id)) id += "-2";
+        update((s) => { s.categories.push({ id, name: v }); return s; }); setName("");
+      }}>
+        <input placeholder="Nueva categoría (ej. Camisetas)" value={name} onChange={(e) => setName(e.target.value)} />
+        <button className="btn sm" disabled={!name.trim()}>Agregar</button>
+      </form>
+    </main>
+  );
+}
+
+function Editor({ store, product, onClose, onSave, onDelete }) {
+  const isNew = !product;
+  const [p, setP] = useState(() => product ? structuredClone(product) : {
+    id: "", name: "", price: "", category: store.categories[0]?.id || "", description: "",
+    colors: [], extraImages: [], soldOut: false, hidden: false, featured: false,
+  });
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const set = (k, v) => setP((x) => ({ ...x, [k]: v }));
+  const setColor = (i, k, v) => setP((x) => { const c = [...x.colors]; c[i] = { ...c[i], [k]: v }; return { ...x, colors: c }; });
+
+  async function addPhotos(files, mode, index) {
+    setBusy(true); setErr("");
+    try {
+      for (const f of files) {
+        const url = await upload(f);
+        if (mode === "color") setColor(index, "image", url);
+        else if (mode === "newcolor") setP((x) => ({ ...x, colors: [...x.colors, { name: "", image: url, soldOut: false }] }));
+        else setP((x) => ({ ...x, extraImages: [...(x.extraImages || []), url] }));
+      }
+    } catch (e) { setErr(e.message); }
+    setBusy(false);
+  }
+
+  function save() {
+    if (!p.name.trim()) return setErr("Escribe el nombre del producto.");
+    if (!Number(p.price)) return setErr("Escribe el precio.");
+    if (!p.colors.length) return setErr("Agrega al menos un color.");
+    if (p.colors.some((c) => !c.name.trim())) return setErr("Cada color necesita un nombre.");
+    let out = { ...p, name: p.name.trim(), price: Number(String(p.price).replace(/\D/g, "")), colors: p.colors.map((c) => ({ ...c, name: c.name.trim() })) };
+    if (isNew) {
+      let id = slugify(out.name); const base = id; let n = 2;
+      while (store.products.some((x) => x.id === id)) id = `${base}-${n++}`;
+      out.id = id; out.isNew = true;
+    }
+    onSave(out, isNew);
+  }
+
+  return (
+    <div className="adm-modal" role="dialog" aria-modal="true" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="adm-sheet">
+        <div className="adm-sheet-head">
+          <h2>{isNew ? "Nuevo producto" : "Editar producto"}</h2>
+          <button className="x" onClick={onClose} aria-label="Cerrar">×</button>
+        </div>
+        <div className="adm-form">
+          <label>Nombre<input value={p.name} onChange={(e) => set("name", e.target.value)} placeholder="Ej. Saco cuello V rayas" /></label>
+          <div className="two">
+            <label>Precio<input inputMode="numeric" value={p.price ? Number(String(p.price).replace(/\D/g, "")).toLocaleString("es-CO") : ""} onChange={(e) => set("price", e.target.value.replace(/\D/g, ""))} placeholder="105.000" /></label>
+            <label>Categoría
+              <select value={p.category} onChange={(e) => set("category", e.target.value)}>
+                {store.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </label>
+          </div>
+          <label>Descripción <small>(opcional)</small><textarea rows={3} value={p.description} onChange={(e) => set("description", e.target.value)} placeholder="Ej. Saco tejido de hombros caídos, ideal para clima frío." /></label>
+
+          <div className="adm-fieldset">
+            <div className="adm-legend">Colores y fotos</div>
+            <ul className="adm-ecolors">
+              {p.colors.map((c, i) => (
+                <li key={i}>
+                  <label className="ephoto" title="Cambiar foto">
+                    {c.image ? <img src={c.image} alt="" /> : <span>＋ Foto</span>}
+                    <input type="file" accept="image/*" hidden onChange={(e) => e.target.files[0] && addPhotos([e.target.files[0]], "color", i)} />
+                  </label>
+                  <input value={c.name} onChange={(e) => setColor(i, "name", e.target.value)} placeholder="Nombre del color" />
+                  <label className="check"><input type="checkbox" checked={!!c.soldOut} onChange={(e) => setColor(i, "soldOut", e.target.checked)} /> Agotado</label>
+                  <div className="eord">
+                    <button type="button" disabled={i === 0} onClick={() => setP((x) => { const a = [...x.colors]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; return { ...x, colors: a }; })}>↑</button>
+                    <button type="button" onClick={() => confirm(`¿Quitar el color "${c.name || "sin nombre"}"?`) && setP((x) => ({ ...x, colors: x.colors.filter((_, k) => k !== i) }))}>Quitar</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="adm-add">
+              <label className="btn ghost sm">＋ Color con foto<input type="file" accept="image/*" multiple hidden onChange={(e) => addPhotos([...e.target.files], "newcolor")} /></label>
+              <button type="button" className="btn ghost sm" onClick={() => setP((x) => ({ ...x, colors: [...x.colors, { name: "", image: "", soldOut: false }] }))}>＋ Color sin foto</button>
+            </div>
+          </div>
+
+          <div className="adm-fieldset">
+            <div className="adm-legend">Fotos adicionales <small>(se ven en la galería)</small></div>
+            <div className="adm-extras">
+              {(p.extraImages || []).map((src, i) => (
+                <div key={src}><img src={src} alt="" /><button type="button" onClick={() => set("extraImages", p.extraImages.filter((_, k) => k !== i))} aria-label="Quitar foto">×</button></div>
+              ))}
+              <label className="addph">＋<input type="file" accept="image/*" multiple hidden onChange={(e) => addPhotos([...e.target.files], "extra")} /></label>
+            </div>
+          </div>
+
+          <div className="adm-toggles">
+            <label className="check"><input type="checkbox" checked={!!p.featured} onChange={(e) => set("featured", e.target.checked)} /> Mostrar en el banner de inicio</label>
+            <label className="check"><input type="checkbox" checked={!!p.soldOut} onChange={(e) => set("soldOut", e.target.checked)} /> Producto agotado (todos los colores)</label>
+            <label className="check"><input type="checkbox" checked={!!p.hidden} onChange={(e) => set("hidden", e.target.checked)} /> Ocultar de la tienda</label>
+          </div>
+          {busy && <div className="adm-help">Subiendo foto…</div>}
+          {err && <div className="adm-err">{err}</div>}
+        </div>
+        <div className="adm-sheet-foot">
+          {!isNew && <button className="btn ghost sm danger" onClick={() => confirm(`¿Borrar "${p.name}" para siempre? Si solo quieres sacarlo un tiempo, usa "Ocultar".`) && onDelete(p.id)}>Borrar</button>}
+          <span style={{ flex: 1 }} />
+          <button className="btn ghost" onClick={onClose}>Cancelar</button>
+          <button className="btn clay" onClick={save} disabled={busy}>{isNew ? "Crear producto" : "Guardar"}</button>
+        </div>
+      </div>
+    </div>
+  );
+}

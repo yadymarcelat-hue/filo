@@ -1,0 +1,2118 @@
+{
+ "categories": [
+  {
+   "id": "sacos",
+   "name": "Sacos"
+  },
+  {
+   "id": "cardigans",
+   "name": "Cardigans"
+  },
+  {
+   "id": "chalecos",
+   "name": "Chalecos"
+  },
+  {
+   "id": "chaquetas",
+   "name": "Chaquetas"
+  },
+  {
+   "id": "camisas",
+   "name": "Camisas tejidas"
+  },
+  {
+   "id": "chales",
+   "name": "Chales"
+  },
+  {
+   "id": "navidad",
+   "name": "Navidad"
+  }
+ ],
+ "products": [
+  {
+   "id": "reno",
+   "name": "Saco navideño Reno",
+   "price": 105000,
+   "category": "navidad",
+   "description": "",
+   "colors": [
+    {
+     "name": "Azul noche",
+     "image": "/catalogo/lote-1/reno-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-1/reno-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde",
+     "image": "/catalogo/lote-1/reno-3.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/reno-4.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "papa-noel",
+   "name": "Saco navideño Papá Noel",
+   "price": 105000,
+   "category": "navidad",
+   "description": "",
+   "colors": [
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-1/papa-noel-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde",
+     "image": "/catalogo/lote-1/papa-noel-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-1/papa-noel-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-1/papa-noel-5.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/papa-noel-3.jpg",
+    "/catalogo/lote-1/papa-noel-6.jpg",
+    "/catalogo/lote-1/papa-noel-7.jpg",
+    "/catalogo/lote-1/papa-noel-8.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cuello-v-blonda",
+   "name": "Saco Cuello V Blonda",
+   "price": 105000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-1/cuello-v-blonda-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-1/cuello-v-blonda-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Chocolate",
+     "image": "/catalogo/lote-1/cuello-v-blonda-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-1/cuello-v-blonda-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul cielo",
+     "image": "/catalogo/lote-1/cuello-v-blonda-5.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/cuello-v-blonda-6.jpg",
+    "/catalogo/lote-1/cuello-v-blonda-7.jpg",
+    "/catalogo/lote-1/cuello-v-blonda-8.jpg",
+    "/catalogo/lote-1/cuello-v-blonda-9.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "catalina",
+   "name": "Cardigan Catalina",
+   "price": 105000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-1/catalina-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul cielo",
+     "image": "/catalogo/lote-1/catalina-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-1/catalina-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-1/catalina-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "punto-animal-print",
+   "name": "Cardigan Punto animal print",
+   "price": 105000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-1/punto-animal-print-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Azul",
+     "image": "/catalogo/lote-1/punto-animal-print-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-1/punto-animal-print-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-1/punto-animal-print-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-1/punto-animal-print-5.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Palo de rosa",
+     "image": "/catalogo/lote-1/punto-animal-print-6.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cardigan-polka",
+   "name": "Cardigan Polka",
+   "price": 105000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-1/cardigan-polka-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-1/cardigan-polka-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Naranja",
+     "image": "/catalogo/lote-1/cardigan-polka-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-1/cardigan-polka-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/cardigan-polka-5.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "trazo-corazon",
+   "name": "Saco trazo corazón",
+   "price": 120000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-1/trazo-corazon-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Palo de rosa",
+     "image": "/catalogo/lote-1/trazo-corazon-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-1/trazo-corazon-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-1/trazo-corazon-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-1/trazo-corazon-6.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/trazo-corazon-5.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cuello-rombos",
+   "name": "Saco con cuello rombos",
+   "price": 105000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Turquesa",
+     "image": "/catalogo/lote-1/cuello-rombos-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-1/cuello-rombos-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-1/cuello-rombos-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Naranja",
+     "image": "/catalogo/lote-1/cuello-rombos-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-1/cuello-rombos-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-1/cuello-rombos-6.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Menta",
+     "image": "/catalogo/lote-1/cuello-rombos-7.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosa y celeste",
+     "image": "/catalogo/lote-1/cuello-rombos-8.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Mostaza",
+     "image": "/catalogo/lote-1/cuello-rombos-9.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": true
+  },
+  {
+   "id": "polo-love",
+   "name": "Suéter Polo Love",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-1/polo-love-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-1/polo-love-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-1/polo-love-4.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/polo-love-1.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cuello-v-rayas",
+   "name": "Saco tejido cuello V rayas",
+   "price": 105000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-1/cuello-v-rayas-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-1/cuello-v-rayas-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Naranja",
+     "image": "/catalogo/lote-1/cuello-v-rayas-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-1/cuello-v-rayas-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-1/cuello-v-rayas-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde",
+     "image": "/catalogo/lote-1/cuello-v-rayas-6.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": true
+  },
+  {
+   "id": "camisa-palma",
+   "name": "Camisa tejida palma",
+   "price": 103000,
+   "category": "camisas",
+   "description": "",
+   "colors": [
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-1/camisa-palma-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-1/camisa-palma-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-1/camisa-palma-4.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/camisa-palma-1.jpg"
+   ],
+   "soldOut": true,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "tortuga-corazones",
+   "name": "Saco cuello tortuga corazones",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-1/tortuga-corazones-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-1/tortuga-corazones-2.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/tortuga-corazones-3.jpg",
+    "/catalogo/lote-1/tortuga-corazones-4.jpg",
+    "/catalogo/lote-1/tortuga-corazones-5.jpg",
+    "/catalogo/lote-1/tortuga-corazones-6.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cardigan-corazones",
+   "name": "Cardigan Corazones",
+   "price": 110000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-1/cardigan-corazones-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-1/cardigan-corazones-2.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chaqueta-amore",
+   "name": "Chaqueta Amore",
+   "price": 110000,
+   "category": "chaquetas",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-1/chaqueta-amore-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Lila",
+     "image": "/catalogo/lote-1/chaqueta-amore-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-1/chaqueta-amore-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-1/chaqueta-amore-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-1/chaqueta-amore-5.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chaqueta-dril-pastel",
+   "name": "Chaqueta en dril pastel",
+   "price": 148000,
+   "category": "chaquetas",
+   "description": "",
+   "colors": [
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-1/chaqueta-dril-pastel-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-1/chaqueta-dril-pastel-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde salvia",
+     "image": "/catalogo/lote-1/chaqueta-dril-pastel-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-1/chaqueta-dril-pastel-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-1/chaqueta-dril-pastel-5.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-1/chaqueta-dril-pastel-6.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "new-york",
+   "name": "Saco New York",
+   "price": 108000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-1/new-york-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Gris",
+     "image": "/catalogo/lote-1/new-york-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-1/new-york-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-1/new-york-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-1/new-york-5.jpg",
+    "/catalogo/lote-1/new-york-6.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "camisa-polo-milan",
+   "name": "Camisa polo Milán",
+   "price": 110000,
+   "category": "camisas",
+   "description": "",
+   "colors": [
+    {
+     "name": "Palo de rosa",
+     "image": "/catalogo/lote-2/camisa-polo-milan-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Gris",
+     "image": "/catalogo/lote-2/camisa-polo-milan-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-2/camisa-polo-milan-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul",
+     "image": "/catalogo/lote-2/camisa-polo-milan-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-2/camisa-polo-milan-5.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-2/camisa-polo-milan-6.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chaleco-monaco",
+   "name": "Chaleco cozy lines Mónaco",
+   "price": 110000,
+   "category": "chalecos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-2/chaleco-monaco-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-2/chaleco-monaco-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Mostaza",
+     "image": "/catalogo/lote-2/chaleco-monaco-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-2/chaleco-monaco-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-2/chaleco-monaco-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-2/chaleco-monaco-6.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "tati-lines",
+   "name": "Saco Tati lines",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-2/tati-lines-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Palo de rosa",
+     "image": "/catalogo/lote-2/tati-lines-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-2/tati-lines-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-2/tati-lines-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Gris",
+     "image": "/catalogo/lote-2/tati-lines-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-2/tati-lines-6.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chaleco-pretty-lunares",
+   "name": "Chaleco pretty lunares",
+   "price": 105000,
+   "category": "chalecos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Verde salvia",
+     "image": "/catalogo/lote-2/chaleco-pretty-lunares-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-2/chaleco-pretty-lunares-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Azul cielo",
+     "image": "/catalogo/lote-2/chaleco-pretty-lunares-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Gris oscuro",
+     "image": "/catalogo/lote-2/chaleco-pretty-lunares-4.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-2/chaleco-pretty-lunares-5.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-2/chaleco-pretty-lunares-6.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Gris",
+     "image": "/catalogo/lote-2/chaleco-pretty-lunares-7.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-2/chaleco-pretty-lunares-8.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-2/chaleco-pretty-lunares-9.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "saco-zara",
+   "name": "Saco rugby rayas",
+   "price": 115000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Oliva y amarillo",
+     "image": "/catalogo/lote-2/saco-zara-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Celeste y rosa",
+     "image": "/catalogo/lote-2/saco-zara-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rojo y fucsia",
+     "image": "/catalogo/lote-2/saco-zara-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rojo y azul",
+     "image": "/catalogo/lote-2/saco-zara-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Turquesa",
+     "image": "/catalogo/lote-2/saco-zara-6.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul y celeste",
+     "image": "/catalogo/lote-2/saco-zara-7.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Amarillo y negro",
+     "image": "/catalogo/lote-2/saco-zara-8.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro y arena",
+     "image": "/catalogo/lote-2/saco-zara-9.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Naranja y lila",
+     "image": "/catalogo/lote-2/saco-zara-10.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul y arena",
+     "image": "/catalogo/lote-2/saco-zara-11.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-2/saco-zara-5.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cerrado-rombos",
+   "name": "Saco cerrado rombos",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-2/cerrado-rombos-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde menta",
+     "image": "/catalogo/lote-2/cerrado-rombos-3.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-2/cerrado-rombos-1.jpg",
+    "/catalogo/lote-2/cerrado-rombos-4.jpg",
+    "/catalogo/lote-2/cerrado-rombos-5.jpg",
+    "/catalogo/lote-2/cerrado-rombos-6.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "trench-coat",
+   "name": "Trench Coat",
+   "price": 160000,
+   "category": "chaquetas",
+   "description": "",
+   "colors": [
+    {
+     "name": "Verde salvia",
+     "image": "/catalogo/lote-2/trench-coat-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-2/trench-coat-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul",
+     "image": "/catalogo/lote-2/trench-coat-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-2/trench-coat-4.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Camel",
+     "image": "/catalogo/lote-2/trench-coat-5.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "sueter-rayas",
+   "name": "Suéter Rayas",
+   "price": 105000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-2/sueter-rayas-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-2/sueter-rayas-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-2/sueter-rayas-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde",
+     "image": "/catalogo/lote-2/sueter-rayas-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Gris",
+     "image": "/catalogo/lote-2/sueter-rayas-5.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-2/sueter-rayas-6.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "sueter-beisbolero",
+   "name": "Suéter Beisbolero",
+   "price": 105000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-2/sueter-beisbolero-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-2/sueter-beisbolero-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-2/sueter-beisbolero-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul cielo",
+     "image": "/catalogo/lote-2/sueter-beisbolero-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-2/sueter-beisbolero-5.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "flores-pequenas",
+   "name": "Saco flores pequeñas",
+   "price": 108000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-2/flores-pequenas-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Camel",
+     "image": "/catalogo/lote-2/flores-pequenas-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-2/flores-pequenas-3.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-2/flores-pequenas-4.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "botones-corazon",
+   "name": "Cardigan botones corazón",
+   "price": 110000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-2/botones-corazon-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-2/botones-corazon-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-2/botones-corazon-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-2/botones-corazon-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chaleco-lunares",
+   "name": "Chaleco lunares",
+   "price": 105000,
+   "category": "chalecos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-2/chaleco-lunares-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-2/chaleco-lunares-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-2/chaleco-lunares-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-2/chaleco-lunares-4.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": true,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "tejido-cierre",
+   "name": "Saco tejido con cierre",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-2/tejido-cierre-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-2/tejido-cierre-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-2/tejido-cierre-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-2/tejido-cierre-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde",
+     "image": "/catalogo/lote-2/tejido-cierre-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-2/tejido-cierre-6.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-2/tejido-cierre-7.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-2/tejido-cierre-8.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-2/tejido-cierre-9.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "lazo-chic",
+   "name": "Saco Lazo Chic",
+   "price": 115000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Gris",
+     "image": "/catalogo/lote-2/lazo-chic-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Azul",
+     "image": "/catalogo/lote-2/lazo-chic-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Gris claro",
+     "image": "/catalogo/lote-2/lazo-chic-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-2/lazo-chic-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-2/lazo-chic-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-2/lazo-chic-6.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chaleco-rayas",
+   "name": "Chaleco de rayas",
+   "price": 95000,
+   "category": "chalecos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-2/chaleco-rayas-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-2/chaleco-rayas-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-2/chaleco-rayas-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-2/chaleco-rayas-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "langosta",
+   "name": "Saco Langosta",
+   "price": 122000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-2/langosta-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rosado claro",
+     "image": "/catalogo/lote-2/langosta-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Gris",
+     "image": "/catalogo/lote-2/langosta-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-2/langosta-4.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": true,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "margarita",
+   "name": "Cardigan Margarita",
+   "price": 105000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rosado claro",
+     "image": "/catalogo/lote-3/margarita-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-3/margarita-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-3/margarita-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-3/margarita-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-3/margarita-6.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-3/margarita-7.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-3/margarita-8.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-3/margarita-2.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "rayas-multicolor",
+   "name": "Saco rayas multicolor",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Pastel",
+     "image": "/catalogo/lote-3/rayas-multicolor-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Menta pastel",
+     "image": "/catalogo/lote-3/rayas-multicolor-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Multicolor",
+     "image": "/catalogo/lote-3/rayas-multicolor-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Multicolor rojo",
+     "image": "/catalogo/lote-3/rayas-multicolor-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chaqueta-gamuza",
+   "name": "Chaqueta Gamuza",
+   "price": 160000,
+   "category": "chaquetas",
+   "description": "",
+   "colors": [
+    {
+     "name": "Chocolate",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Azul",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Lila",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-4.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Camel",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-6.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Verde oliva",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-7.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-8.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-3/chaqueta-gamuza-9.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "saquito-cozy-botones",
+   "name": "Saquito cozy botones",
+   "price": 110000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-3/saquito-cozy-botones-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-3/saquito-cozy-botones-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-3/saquito-cozy-botones-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Palo de rosa",
+     "image": "/catalogo/lote-3/saquito-cozy-botones-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde",
+     "image": "/catalogo/lote-3/saquito-cozy-botones-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-3/saquito-cozy-botones-6.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-3/saquito-cozy-botones-7.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-3/saquito-cozy-botones-8.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": true
+  },
+  {
+   "id": "chaleco-corazon",
+   "name": "Chaleco corazón",
+   "price": 105000,
+   "category": "chalecos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-3/chaleco-corazon-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-3/chaleco-corazon-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-3/chaleco-corazon-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-3/chaleco-corazon-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul oscuro",
+     "image": "/catalogo/lote-3/chaleco-corazon-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-3/chaleco-corazon-6.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Camel",
+     "image": "/catalogo/lote-3/chaleco-corazon-7.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-3/chaleco-corazon-8.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-3/chaleco-corazon-9.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": true
+  },
+  {
+   "id": "jazmin",
+   "name": "Saco Jazmín",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Blanco y negro",
+     "image": "/catalogo/lote-3/jazmin-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado y azul",
+     "image": "/catalogo/lote-3/jazmin-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde camuflado",
+     "image": "/catalogo/lote-3/jazmin-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-3/jazmin-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-3/jazmin-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-3/jazmin-6.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "floral-ivoni",
+   "name": "Saco floral Ivoni",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-3/floral-ivoni-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-3/floral-ivoni-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-3/floral-ivoni-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-3/floral-ivoni-4.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-3/floral-ivoni-5.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chal-rayas",
+   "name": "Chal de rayas",
+   "price": 130000,
+   "category": "chales",
+   "description": "",
+   "colors": [
+    {
+     "name": "Azul",
+     "image": "/catalogo/lote-3/chal-rayas-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-3/chal-rayas-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Vinotinto",
+     "image": "/catalogo/lote-3/chal-rayas-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-3/chal-rayas-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Durazno",
+     "image": "/catalogo/lote-3/chal-rayas-5.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": true
+  },
+  {
+   "id": "saco-rombos",
+   "name": "Cardigan rombos",
+   "price": 115000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Verde",
+     "image": "/catalogo/lote-3/saco-rombos-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-3/saco-rombos-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-3/saco-rombos-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Lila",
+     "image": "/catalogo/lote-3/saco-rombos-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-3/saco-rombos-5.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "corazones-troquelado",
+   "name": "Saco corazones troquelado",
+   "price": 135000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-3/corazones-troquelado-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-3/corazones-troquelado-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-3/corazones-troquelado-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-3/corazones-troquelado-5.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-3/corazones-troquelado-6.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-3/corazones-troquelado-4.jpg"
+   ],
+   "soldOut": true,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "tigre",
+   "name": "Cardigan tigre",
+   "price": 120000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-3/tigre-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-3/tigre-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Gris",
+     "image": "/catalogo/lote-3/tigre-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Azul",
+     "image": "/catalogo/lote-3/tigre-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-3/tigre-5.jpg",
+    "/catalogo/lote-3/tigre-6.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chal-corazones",
+   "name": "Chal de corazones",
+   "price": 130000,
+   "category": "chales",
+   "description": "",
+   "colors": [
+    {
+     "name": "Rosado claro",
+     "image": "/catalogo/lote-3/chal-corazones-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-3/chal-corazones-2.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "bandeja-bambi",
+   "name": "Saco cuello bandeja Bambi",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Camel",
+     "image": "/catalogo/lote-3/bandeja-bambi-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-3/bandeja-bambi-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-3/bandeja-bambi-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-3/bandeja-bambi-4.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cardigan-bambi",
+   "name": "Cardigan Bambi",
+   "price": 110000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-3/cardigan-bambi-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-3/cardigan-bambi-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Camel",
+     "image": "/catalogo/lote-3/cardigan-bambi-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-3/cardigan-bambi-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cardigan-espiral",
+   "name": "Cardigan Espiral",
+   "price": 110000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-3/cardigan-espiral-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Blanco y negro",
+     "image": "/catalogo/lote-3/cardigan-espiral-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-3/cardigan-espiral-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Camel",
+     "image": "/catalogo/lote-3/cardigan-espiral-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "trenzado-prisma",
+   "name": "Saco trenzado Prisma",
+   "price": 115000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Gris pastel",
+     "image": "/catalogo/lote-3/trenzado-prisma-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Multicolor verde",
+     "image": "/catalogo/lote-3/trenzado-prisma-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Multicolor",
+     "image": "/catalogo/lote-3/trenzado-prisma-3.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-3/trenzado-prisma-4.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "buzo-globo",
+   "name": "Buzo cuello bandeja globo",
+   "price": 114000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-3/buzo-globo-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Vaca",
+     "image": "/catalogo/lote-3/buzo-globo-2.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Rojo",
+     "image": "/catalogo/lote-3/buzo-globo-3.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-3/buzo-globo-4.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "chaqueta-lunares",
+   "name": "Chaqueta Lunares",
+   "price": 160000,
+   "category": "chaquetas",
+   "description": "",
+   "colors": [
+    {
+     "name": "Crudo corazón azul",
+     "image": "/catalogo/lote-4/chaqueta-lunares-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Crudo corazón rojo",
+     "image": "/catalogo/lote-4/chaqueta-lunares-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Beige",
+     "image": "/catalogo/lote-4/chaqueta-lunares-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-4/chaqueta-lunares-4.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "cardigan-tatacoa",
+   "name": "Cardigan Tatacoa",
+   "price": 110000,
+   "category": "cardigans",
+   "description": "",
+   "colors": [
+    {
+     "name": "Blanco",
+     "image": "/catalogo/lote-4/cardigan-tatacoa-1.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-4/cardigan-tatacoa-3.jpg",
+     "soldOut": true
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-4/cardigan-tatacoa-2.jpg",
+    "/catalogo/lote-4/cardigan-tatacoa-4.jpg"
+   ],
+   "soldOut": true,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "mangas-globo-lunares",
+   "name": "Saco mangas globo lunares",
+   "price": 112000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-4/mangas-globo-lunares-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Blanco y negro",
+     "image": "/catalogo/lote-4/mangas-globo-lunares-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-4/mangas-globo-lunares-3.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Celeste",
+     "image": "/catalogo/lote-4/mangas-globo-lunares-4.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Café",
+     "image": "/catalogo/lote-4/mangas-globo-lunares-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Amarillo",
+     "image": "/catalogo/lote-4/mangas-globo-lunares-6.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": true
+  },
+  {
+   "id": "saco-trenzado",
+   "name": "Saco trenzado",
+   "price": 115000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Camel",
+     "image": "/catalogo/lote-4/saco-trenzado-1.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Verde",
+     "image": "/catalogo/lote-4/saco-trenzado-2.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Rosado",
+     "image": "/catalogo/lote-4/saco-trenzado-3.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Fucsia",
+     "image": "/catalogo/lote-4/saco-trenzado-4.jpg",
+     "soldOut": true
+    },
+    {
+     "name": "Crudo",
+     "image": "/catalogo/lote-4/saco-trenzado-5.jpg",
+     "soldOut": false
+    },
+    {
+     "name": "Azul marino",
+     "image": "/catalogo/lote-4/saco-trenzado-6.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  },
+  {
+   "id": "halloween",
+   "name": "Saco Halloween",
+   "price": 110000,
+   "category": "sacos",
+   "description": "",
+   "colors": [
+    {
+     "name": "Negro",
+     "image": "/catalogo/lote-4/halloween-1.jpg",
+     "soldOut": false
+    }
+   ],
+   "extraImages": [
+    "/catalogo/lote-4/halloween-2.jpg",
+    "/catalogo/lote-4/halloween-3.jpg",
+    "/catalogo/lote-4/halloween-4.jpg"
+   ],
+   "soldOut": false,
+   "hidden": false,
+   "featured": false
+  }
+ ]
+}
