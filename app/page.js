@@ -14,7 +14,9 @@ export default async function Home() {
   const products = visible(store);
   let banner = products.filter((p) => p.featured && !isSoldOut(p));
   if (banner.length < 6) banner = [...banner, ...products.filter((p) => !banner.includes(p) && !isSoldOut(p))].slice(0, 9);
-  const images = banner.flatMap((p) => p.colors.filter((c) => !c.soldOut && c.image).slice(0, 2).map((c) => c.image)).slice(0, 12);
+  const b = { eyebrow: "Sacos tejidos · hilo nacional", title: "Tejidos que", highlight: "abrazan", text: site.sub, ...(store.settings?.banner || {}) };
+  const productImages = banner.flatMap((p) => p.colors.filter((c) => !c.soldOut && c.image).slice(0, 2).map((c) => c.image)).slice(0, 12);
+  const images = b.images?.length ? b.images : productImages;
 
   const ld = {
     "@context": "https://schema.org",
@@ -36,16 +38,16 @@ export default async function Home() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div>
-              <div className="eyebrow">Sacos tejidos · hilo nacional</div>
-              <h1>Tejidos que <span>abrazan</span></h1>
-              <p>{site.sub} Piezas suaves, frescas y en colores que se quedan contigo.</p>
+              {b.eyebrow && <div className="eyebrow">{b.eyebrow}</div>}
+              <h1>{b.title} {b.highlight && <span>{b.highlight}</span>}</h1>
+              {b.text && <p style={{ whiteSpace: "pre-line" }}>{b.text}</p>}
               <div className="ctas">
                 <Link href="#tienda" className="btn">Ver la tienda</Link>
                 <a href={waLink("Hola Filo 👋 quiero ver el catálogo")} className="btn ghost" target="_blank" rel="noopener">Escríbenos</a>
               </div>
               <div className="perks"><span>Talla única</span><span>Envíos a toda Colombia</span><span>Envío gratis desde {money(site.freeShippingFrom)}</span></div>
             </div>
-            {images.length >= 3 ? <Reel images={images} /> : <BrandPanel />}
+            {images.length >= 3 ? <Reel images={images} /> : images.length ? <div className={"hero-photos n" + images.length}>{images.map((src) => <img key={src} src={src} alt="Sacos tejidos Filo" />)}</div> : <BrandPanel />}
           </div>
         </section>
 
@@ -57,7 +59,7 @@ export default async function Home() {
                 <p>Sacos tejidos para mujer, cardigans, chalecos y chaquetas. Elige tu color y compra por WhatsApp.</p>
               </div>
             </div>
-            <Catalog store={store} products={products} />
+            {products.length ? <Catalog store={store} products={products} /> : <p className="hint">Estamos preparando la colección. Mientras tanto, escríbenos por WhatsApp para ver lo disponible.</p>}
           </div>
         </section>
 

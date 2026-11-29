@@ -92,3 +92,7 @@
   .adm-sheet{border-radius:0;min-height:100vh}
   .adm-form .two{grid-template-columns:1fr}
 }
+
+.bimg .bord{position:absolute;left:4px;right:4px;bottom:4px;display:flex;justify-content:space-between}
+.bimg .bord button{position:static;width:24px;height:22px;border-radius:6px;background:rgba(255,255,255,.9);color:var(--ink);font-size:12px}
+.bimg .bord button[disabled]{opacity:.3}

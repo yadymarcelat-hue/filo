@@ -11,7 +11,7 @@ export async function PUT(req) {
   const data = await req.json();
   if (!Array.isArray(data?.products) || !Array.isArray(data?.categories)) return Response.json({ error: "Datos inválidos" }, { status: 400 });
   try {
-    await saveStore({ categories: data.categories, products: data.products });
+    await saveStore({ categories: data.categories, products: data.products, settings: data.settings || {} });
     revalidateTag("store");
     revalidatePath("/", "layout");
     return Response.json({ ok: true });

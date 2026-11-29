@@ -8,8 +8,6 @@ export function Header() {
         <Link href="/" className="logo" aria-label="Filo, inicio"><img src="/marca/filo-horizontal.png" alt="Filo" width="94" height="35" /></Link>
         <nav aria-label="Principal">
           <Link href="/#tienda">Tienda</Link>
-          <Link href="/categoria/sacos">Sacos</Link>
-          <Link href="/categoria/cardigans">Cardigans</Link>
           <Link href="/#como-comprar">Cómo comprar</Link>
         </nav>
         <a className="btn clay wa-top" href={waLink("Hola Filo 👋 quiero información sobre sus sacos tejidos")} target="_blank" rel="noopener">WhatsApp</a>

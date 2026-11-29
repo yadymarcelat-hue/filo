@@ -40,7 +40,7 @@ export default function Admin() {
     const r = await fetch("/api/admin/store", { cache: "no-store" });
     if (r.status === 401) return setAuth(false);
     const j = await r.json();
-    setDb(j.db); setStore({ categories: j.categories, products: j.products }); setAuth(true);
+    setDb(j.db); setStore({ categories: j.categories, products: j.products, settings: j.settings || {} }); setAuth(true);
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -103,6 +103,7 @@ export default function Admin() {
       <div className="adm-tabs">
         <button className={tab === "productos" ? "on" : ""} onClick={() => setTab("productos")}>Productos <em>{store.products.length}</em></button>
         <button className={tab === "categorias" ? "on" : ""} onClick={() => setTab("categorias")}>Categorías <em>{store.categories.length}</em></button>
+        <button className={tab === "inicio" ? "on" : ""} onClick={() => setTab("inicio")}>Banner de inicio</button>
         <span style={{ flex: 1 }} />
         {tab === "productos" && <button className="btn clay sm" onClick={() => setEditing("new")}>＋ Nuevo producto</button>}
       </div>
@@ -154,11 +155,12 @@ export default function Admin() {
               );
             })}
           </ul>
-          {!list.length && <p className="adm-help">No hay productos con ese filtro.</p>}
+          {!list.length && <p className="adm-help">{store.products.length ? "No hay productos con ese filtro." : "Aún no hay productos. Toca “＋ Nuevo producto” para crear el primero."}</p>}
         </main>
       )}
 
       {tab === "categorias" && <Categories store={store} update={update} />}
+      {tab === "inicio" && <Banner store={store} update={update} />}
 
       {editing && (
         <Editor
@@ -198,6 +200,56 @@ function Login({ onOk }) {
         <button className="btn" disabled={busy || !pw}>{busy ? "Entrando…" : "Entrar"}</button>
       </form>
     </div>
+  );
+}
+
+const BANNER_DEFAULT = { eyebrow: "Sacos tejidos · hilo nacional", title: "Tejidos que", highlight: "abrazan", text: "Sacos, cardigans y chalecos tejidos en hilo nacional, hechos en Colombia." };
+
+function Banner({ store, update }) {
+  const b = { ...BANNER_DEFAULT, images: [], ...(store.settings?.banner || {}) };
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const setB = (patch) => update((s) => { s.settings = s.settings || {}; s.settings.banner = { ...b, ...(s.settings.banner || {}), ...patch }; return s; });
+  async function add(files) {
+    setBusy(true); setErr("");
+    try { const urls = []; for (const f of files) urls.push(await upload(f)); setB({ images: [...b.images, ...urls] }); }
+    catch (e) { setErr(e.message); }
+    setBusy(false);
+  }
+  const move = (i, d) => { const a = [...b.images]; const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; setB({ images: a }); };
+  const Field = ({ k, label, area }) => (
+    <label>{label}{area
+      ? <textarea rows={3} defaultValue={b[k]} onBlur={(e) => e.target.value !== b[k] && setB({ [k]: e.target.value })} />
+      : <input defaultValue={b[k]} onBlur={(e) => e.target.value !== b[k] && setB({ [k]: e.target.value })} />}
+    </label>
+  );
+  return (
+    <main className="adm-main narrow">
+      <p className="adm-help">Esto es lo primero que ven al entrar a la tienda. Los cambios se guardan al salir de cada campo.</p>
+      <div className="adm-form adm-fieldset">
+        <Field k="eyebrow" label="Texto pequeño de arriba" />
+        <div className="two">
+          <Field k="title" label="Título" />
+          <Field k="highlight" label="Palabra resaltada (en coral)" />
+        </div>
+        <Field k="text" label="Texto debajo del título" area />
+      </div>
+      <div className="adm-fieldset" style={{ marginTop: 14 }}>
+        <div className="adm-legend">Fotos del banner <small>(si no subes ninguna, se usan las de los productos marcados “en banner”)</small></div>
+        <div className="adm-extras">
+          {b.images.map((src, i) => (
+            <div key={src} className="bimg">
+              <img src={src} alt="" />
+              <button type="button" onClick={() => setB({ images: b.images.filter((_, k) => k !== i) })} aria-label="Quitar foto">×</button>
+              <span className="bord"><button type="button" onClick={() => move(i, -1)} disabled={i === 0}>←</button><button type="button" onClick={() => move(i, 1)} disabled={i === b.images.length - 1}>→</button></span>
+            </div>
+          ))}
+          <label className="addph">＋<input type="file" accept="image/*" multiple hidden onChange={(e) => add([...e.target.files])} /></label>
+        </div>
+        {busy && <div className="adm-help">Subiendo fotos…</div>}
+        {err && <div className="adm-err">{err}</div>}
+      </div>
+    </main>
   );
 }
 
@@ -262,6 +314,7 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
   function save() {
     if (!p.name.trim()) return setErr("Escribe el nombre del producto.");
     if (!Number(p.price)) return setErr("Escribe el precio.");
+    if (!p.category) return setErr("Elige una categoría. Si no tienes ninguna, créala primero en la pestaña Categorías.");
     if (!p.colors.length) return setErr("Agrega al menos un color.");
     if (p.colors.some((c) => !c.name.trim())) return setErr("Cada color necesita un nombre.");
     let out = { ...p, name: p.name.trim(), price: Number(String(p.price).replace(/\D/g, "")), colors: p.colors.map((c) => ({ ...c, name: c.name.trim() })) };
@@ -286,6 +339,7 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
             <label>Precio<input inputMode="numeric" value={p.price ? Number(String(p.price).replace(/\D/g, "")).toLocaleString("es-CO") : ""} onChange={(e) => set("price", e.target.value.replace(/\D/g, ""))} placeholder="105.000" /></label>
             <label>Categoría
               <select value={p.category} onChange={(e) => set("category", e.target.value)}>
+                {!store.categories.length && <option value="">Primero crea una categoría</option>}
                 {store.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </label>
