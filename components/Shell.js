@@ -5,7 +5,7 @@ export function Header() {
   return (
     <header className="top">
       <div className="wrap">
-        <Link href="/" className="logo" aria-label="Filo, inicio"><img src="/marca/filo-logo.svg" alt="Filo" width="68" height="34" /></Link>
+        <Link href="/" className="logo" aria-label="Filo, inicio"><img src="/marca/filo-horizontal.png" alt="Filo" width="94" height="35" /></Link>
         <nav aria-label="Principal">
           <Link href="/#tienda">Tienda</Link>
           <Link href="/categoria/sacos">Sacos</Link>
@@ -24,13 +24,14 @@ export function Footer() {
       <footer className="foot">
         <div className="wrap">
           <div>
-            <img src="/marca/filo-logo.svg" alt="Filo" width="60" height="30" />
+            <img src="/marca/filo-horizontal.png" alt="Filo" width="86" height="32" />
             <div>{site.slogan}. Tejidos en hilo nacional, hechos en Colombia.</div>
           </div>
           <div>
             <div>WhatsApp: <a href={waLink("Hola Filo 👋")} target="_blank" rel="noopener">{site.whatsappLabel}</a></div>
             <div>Instagram: <a href={site.instagram} target="_blank" rel="noopener">{site.instagramUser}</a></div>
             <div>Envíos a toda Colombia</div>
+            <div style={{ marginTop: 10 }}><a href="/admin" rel="nofollow">Administrar tienda</a></div>
           </div>
         </div>
       </footer>

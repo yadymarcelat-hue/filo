@@ -3,6 +3,7 @@ import { Header, Footer } from "@/components/Shell";
 import Catalog from "@/components/Catalog";
 import HowToBuy from "@/components/HowToBuy";
 import Reel from "@/components/Reel";
+import BrandPanel from "@/components/BrandPanel";
 import { getStore, visible, isSoldOut, mainImage } from "@/lib/store";
 import { site, siteUrl, waLink, money } from "@/lib/site";
 
@@ -21,7 +22,7 @@ export default async function Home() {
     name: "Filo",
     description: site.sub,
     url: siteUrl(),
-    logo: siteUrl() + "/marca/filo-logo.svg",
+    logo: siteUrl() + "/marca/filo-logo.png",
     telephone: "+" + site.whatsapp,
     sameAs: [site.instagram],
     areaServed: "CO",
@@ -36,7 +37,7 @@ export default async function Home() {
           <div className="wrap hero-grid">
             <div>
               <div className="eyebrow">Sacos tejidos · hilo nacional</div>
-              <h1>Tejidos que <em>abrazan</em></h1>
+              <h1>Tejidos que <span>abrazan</span></h1>
               <p>{site.sub} Piezas suaves, frescas y en colores que se quedan contigo.</p>
               <div className="ctas">
                 <Link href="#tienda" className="btn">Ver la tienda</Link>
@@ -44,7 +45,7 @@ export default async function Home() {
               </div>
               <div className="perks"><span>Talla única</span><span>Envíos a toda Colombia</span><span>Envío gratis desde {money(site.freeShippingFrom)}</span></div>
             </div>
-            <Reel images={images} />
+            {images.length >= 3 ? <Reel images={images} /> : <BrandPanel />}
           </div>
         </section>
 

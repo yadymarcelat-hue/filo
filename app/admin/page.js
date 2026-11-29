@@ -91,7 +91,7 @@ export default function Admin() {
   return (
     <div className="adm">
       <header className="adm-top">
-        <div className="adm-brand"><img src="/marca/filo-logo.svg" alt="Filo" /> <span>Admin</span></div>
+        <div className="adm-brand"><img src="/marca/filo-horizontal.png" alt="Filo" /> <span>Admin</span></div>
         <div className="adm-status" aria-live="polite">{status}</div>
         <div className="adm-actions">
           <a className="btn ghost sm" href="/" target="_blank">Ver tienda</a>
@@ -127,7 +127,7 @@ export default function Admin() {
                     <button title="Subir" disabled={idx === 0} onClick={() => move(p.id, -1)}>↑</button>
                     <button title="Bajar" disabled={idx === list.length - 1} onClick={() => move(p.id, 1)}>↓</button>
                   </div>
-                  <img className="adm-thumb" src={p.colors[0]?.image || p.extraImages?.[0] || "/marca/filo-logo.svg"} alt="" />
+                  <img className="adm-thumb" src={p.colors[0]?.image || p.extraImages?.[0] || "/marca/filo-horizontal.png"} alt="" />
                   <div className="adm-body">
                     <div className="adm-name">
                       <b>{p.name}</b>
@@ -191,7 +191,7 @@ function Login({ onOk }) {
         setBusy(false);
         if (r.ok) onOk(); else setErr("Contraseña incorrecta");
       }}>
-        <img src="/marca/filo-logo.svg" alt="Filo" />
+        <img src="/marca/filo-horizontal.png" alt="Filo" />
         <h1>Administrar tienda</h1>
         <input type="password" placeholder="Contraseña" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />
         {err && <div className="adm-err">{err}</div>}

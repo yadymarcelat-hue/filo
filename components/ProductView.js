@@ -1,6 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
-import { money, waLink } from "@/lib/site";
+import { money, waLink, colorHex } from "@/lib/site";
+import Placeholder from "./Placeholder";
 
 export default function ProductView({ p, url, catName }) {
   const allOut = p.soldOut || p.colors.every((c) => c.soldOut);
@@ -15,7 +16,7 @@ export default function ProductView({ p, url, catName }) {
 
   function pick(i) {
     setSel(i);
-    if (p.colors[i].image) setImg(p.colors[i].image);
+    setImg(p.colors[i].image || (images.length ? img : ""));
   }
   const canBuy = !allOut && color && !color.soldOut;
   const msg = color
@@ -25,7 +26,9 @@ export default function ProductView({ p, url, catName }) {
   return (
     <div className="pd">
       <div className="gallery">
-        <div className="main"><img src={img} alt={`${p.name}${color ? " color " + color.name : ""}`} width="600" height="750" /></div>
+        <div className="main">{img
+          ? <img src={img} alt={`${p.name}${color ? " color " + color.name : ""}`} width="600" height="750" />
+          : <Placeholder color={colorHex(color?.name || p.colors[0]?.name)} big />}</div>
         {images.length > 1 && (
           <div className="thumbs">
             {images.map((src) => (
@@ -44,7 +47,7 @@ export default function ProductView({ p, url, catName }) {
         <div className="swatches" role="radiogroup" aria-label="Colores">
           {p.colors.map((c, i) => (
             <button key={i} role="radio" aria-checked={sel === i} className={"sw" + (sel === i ? " on" : "") + (c.soldOut ? " off" : "")} onClick={() => pick(i)} title={c.soldOut ? `${c.name} (agotado)` : c.name}>
-              <span className="img">{c.image ? <img src={c.image} alt="" loading="lazy" /> : null}</span>
+              <span className="img" style={c.image ? undefined : { background: colorHex(c.name) }}>{c.image ? <img src={c.image} alt="" loading="lazy" /> : null}</span>
               <small>{c.name}{c.soldOut ? " · agotado" : ""}</small>
             </button>
           ))}

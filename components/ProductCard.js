@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { money, colorHex } from "@/lib/site";
 import { isSoldOut, mainImage } from "@/lib/store";
+import Placeholder from "./Placeholder";
 
 export default function ProductCard({ p, priority }) {
   const out = isSoldOut(p);
   return (
     <Link href={`/producto/${p.id}`} className={"card" + (out ? " out" : "")}>
       <div className="ph">
-        <img src={mainImage(p)} alt={`${p.name} tejido en hilo nacional`} loading={priority ? "eager" : "lazy"} width="400" height="500" />
+        {mainImage(p)
+          ? <img src={mainImage(p)} alt={`${p.name} tejido en hilo nacional`} loading={priority ? "eager" : "lazy"} width="400" height="500" />
+          : <Placeholder color={colorHex(p.colors.find((c) => !c.soldOut)?.name || p.colors[0]?.name)} />}
         {out ? <span className="badge out">Agotado</span> : p.isNew ? <span className="badge">Nuevo</span> : null}
       </div>
       <div className="meta">

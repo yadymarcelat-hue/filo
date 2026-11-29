@@ -1,8 +1,8 @@
 import "./globals.css";
-import { Fraunces, DM_Sans } from "next/font/google";
+import { Outfit, DM_Sans } from "next/font/google";
 import { site, siteUrl } from "@/lib/site";
 
-const serif = Fraunces({ subsets: ["latin"], weight: ["300", "400"], style: ["normal", "italic"], variable: "--font-serif" });
+const serif = Outfit({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-serif" });
 const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans" });
 
 export const metadata = {
@@ -10,11 +10,11 @@ export const metadata = {
   title: { default: "Filo · Sacos tejidos para mujer en hilo nacional | Colombia", template: "%s · Filo sacos tejidos" },
   description: "Tienda de sacos tejidos, cardigans, chalecos y chaquetas para mujer, tejidos en hilo nacional colombiano. Envíos a toda Colombia y envío gratis desde $250.000. Compra fácil por WhatsApp.",
   keywords: site.keywords,
-  openGraph: { type: "website", locale: "es_CO", siteName: "Filo", images: ["/catalogo/lote-1/cuello-v-rayas-1.jpg"] },
+  openGraph: { type: "website", locale: "es_CO", siteName: "Filo", images: ["/marca/og.jpg"] },
   alternates: { canonical: "/" },
-  icons: { icon: "/icon.svg" },
+  
 };
-export const viewport = { themeColor: "#F7F3EE" };
+export const viewport = { themeColor: "#F0E5DC" };
 
 export default function RootLayout({ children }) {
   return (
