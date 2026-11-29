@@ -12,8 +12,8 @@ export const revalidate = 600;
 export default async function Home() {
   const store = await getStore();
   const products = visible(store);
-  let banner = products.filter((p) => p.featured && !isSoldOut(p));
-  if (banner.length < 6) banner = [...banner, ...products.filter((p) => !banner.includes(p) && !isSoldOut(p))].slice(0, 9);
+  // Solo los productos que se marcan "Mostrar en el banner" en el admin
+  const banner = products.filter((p) => p.featured && !isSoldOut(p));
   const b = { eyebrow: "Sacos tejidos · hilo nacional", title: "Tejidos que", highlight: "abrazan", text: site.sub, ...(store.settings?.banner || {}) };
   const productImages = banner.flatMap((p) => p.colors.filter((c) => !c.soldOut && c.image).slice(0, 2).map((c) => c.image)).slice(0, 12);
   const images = b.images?.length ? b.images : productImages;
@@ -42,7 +42,7 @@ export default async function Home() {
               <h1>{b.title} {b.highlight && <span>{b.highlight}</span>}</h1>
               {b.text && <p style={{ whiteSpace: "pre-line" }}>{b.text}</p>}
               <div className="ctas">
-                <Link href="#tienda" className="btn">Ver la tienda</Link>
+                <Link href="#tienda" className="btn">Ver productos</Link>
                 <a href={waLink("Hola Filo 👋 quiero ver el catálogo")} className="btn ghost" target="_blank" rel="noopener">Escríbenos</a>
               </div>
               <div className="perks"><span>Talla única</span><span>Envíos a toda Colombia</span><span>Envío gratis desde {money(site.freeShippingFrom)}</span></div>

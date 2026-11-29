@@ -1,0 +1,76 @@
+// Servidor MCP de la tienda Filo (HTTP, sin estado). Se conecta en Claude con:
+//   https://<tienda>/api/mcp/<MCP_TOKEN>
+import crypto from "crypto";
+import * as cat from "@/lib/catalog";
+
+export const dynamic = "force-dynamic";
+
+const TOOLS = [
+  { name: "listar_productos", description: "Lista los productos de la tienda Filo con precio, categoría, colores y si están agotados. Úsala para ver qué hay antes de cambiar algo.",
+    inputSchema: { type: "object", properties: { buscar: { type: "string", description: "Parte del nombre del producto (opcional)" }, categoria: { type: "string", description: "Nombre de la categoría (opcional)" } } } },
+  { name: "listar_categorias", description: "Lista las categorías de la tienda y cuántos productos tiene cada una.", inputSchema: { type: "object", properties: {} } },
+  { name: "agotar_producto", description: "Agota un producto completo (todos sus colores) o lo vuelve a poner disponible.",
+    inputSchema: { type: "object", required: ["producto"], properties: { producto: { type: "string", description: "Nombre del producto (puede ser parcial)" }, agotado: { type: "boolean", description: "true para agotar, false para reactivar. Por defecto true." } } } },
+  { name: "agotar_color", description: "Agota uno o varios colores de un producto, o los vuelve a poner disponibles.",
+    inputSchema: { type: "object", required: ["producto", "color"], properties: { producto: { type: "string" }, color: { description: "Nombre del color o lista de colores", anyOf: [{ type: "string" }, { type: "array", items: { type: "string" } }] }, agotado: { type: "boolean", description: "true para agotar, false para reactivar. Por defecto true." } } } },
+  { name: "crear_producto", description: "Crea un producto nuevo en la tienda. Las fotos se agregan después desde el admin, salvo que se den enlaces públicos de imagen.",
+    inputSchema: { type: "object", required: ["nombre", "precio", "categoria", "colores"], properties: {
+      nombre: { type: "string" }, precio: { type: "number", description: "Precio en pesos colombianos, sin puntos. Ej. 105000" },
+      categoria: { type: "string", description: "Nombre de la categoría. Si no existe se crea." },
+      colores: { type: "array", description: "Colores disponibles", items: { anyOf: [{ type: "string" }, { type: "object", properties: { nombre: { type: "string" }, foto_url: { type: "string" }, agotado: { type: "boolean" } }, required: ["nombre"] }] } },
+      descripcion: { type: "string" }, banner: { type: "boolean", description: "Mostrar en el banner de inicio" } } } },
+  { name: "editar_producto", description: "Cambia nombre, precio, categoría, descripción, visibilidad, banner o colores de un producto existente.",
+    inputSchema: { type: "object", required: ["producto"], properties: {
+      producto: { type: "string", description: "Producto a editar" }, nombre: { type: "string" }, precio: { type: "number" }, categoria: { type: "string" }, descripcion: { type: "string" },
+      oculto: { type: "boolean", description: "true oculta el producto de la tienda" }, banner: { type: "boolean" },
+      agregar_colores: { type: "array", items: { type: "string" } }, quitar_colores: { type: "array", items: { type: "string" } } } } },
+  { name: "crear_categoria", description: "Crea una categoría nueva.", inputSchema: { type: "object", required: ["nombre"], properties: { nombre: { type: "string" } } } },
+];
+
+const RUN = {
+  listar_productos: cat.listProducts, listar_categorias: cat.listCategories, agotar_producto: cat.setProductSoldOut,
+  agotar_color: cat.setColorSoldOut, crear_producto: cat.createProduct, editar_producto: cat.editProduct, crear_categoria: cat.createCategory,
+};
+
+function okToken(t) {
+  const real = process.env.MCP_TOKEN || "";
+  if (real.length < 16 || typeof t !== "string") return false;
+  const a = Buffer.from(t), b = Buffer.from(real);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+async function handle(msg) {
+  const { id, method, params } = msg || {};
+  const reply = (result) => ({ jsonrpc: "2.0", id, result });
+  const fail = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
+  if (id === undefined || id === null) return null; // notificación
+  switch (method) {
+    case "initialize":
+      return reply({ protocolVersion: params?.protocolVersion || "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "filo-tienda", version: "1.0.0" },
+        instructions: "Herramientas para administrar la tienda Filo (sacos tejidos). Antes de agotar o editar, si el nombre es ambiguo usa listar_productos. Responde en español." });
+    case "ping": return reply({});
+    case "tools/list": return reply({ tools: TOOLS });
+    case "tools/call": {
+      const fn = RUN[params?.name];
+      if (!fn) return fail(-32602, `Herramienta desconocida: ${params?.name}`);
+      try { return reply({ content: [{ type: "text", text: String(await fn(params.arguments || {})) }] }); }
+      catch (e) { return reply({ content: [{ type: "text", text: e.message }], isError: true }); }
+    }
+    default: return fail(-32601, `Método no soportado: ${method}`);
+  }
+}
+
+export async function POST(req, { params }) {
+  if (!okToken(params.token)) return new Response("No encontrado", { status: 404 });
+  let body;
+  try { body = await req.json(); } catch { return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "JSON inválido" } }, { status: 400 }); }
+  const out = Array.isArray(body) ? (await Promise.all(body.map(handle))).filter(Boolean) : await handle(body);
+  if (!out || (Array.isArray(out) && !out.length)) return new Response(null, { status: 202 });
+  return Response.json(out);
+}
+
+export async function GET(_req, { params }) {
+  if (!okToken(params.token)) return new Response("No encontrado", { status: 404 });
+  return new Response("Usa POST", { status: 405, headers: { Allow: "POST" } });
+}
+export async function DELETE() { return new Response(null, { status: 405 }); }
