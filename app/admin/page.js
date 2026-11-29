@@ -15,6 +15,35 @@ async function resize(file, max = 1400) {
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
   return new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.85));
 }
+// Notificaciones: notify("texto", "ok" | "error" | "info")
+const listeners = new Set();
+let toastId = 0;
+function notify(text, type = "info") { const t = { id: ++toastId, text, type }; listeners.forEach((fn) => fn(t)); return t.id; }
+function dismiss(id) { listeners.forEach((fn) => fn({ id, remove: true })); }
+function Toasts() {
+  const [list, setList] = useState([]);
+  useEffect(() => {
+    const fn = (t) => {
+      if (t.remove) return setList((l) => l.filter((x) => x.id !== t.id));
+      setList((l) => [...l.filter((x) => !(x.type === "ok" && t.type === "ok")), t].slice(-4));
+      if (t.type === "ok") setTimeout(() => dismiss(t.id), 2200);
+      if (t.type === "info") setTimeout(() => dismiss(t.id), 4000);
+    };
+    listeners.add(fn); return () => listeners.delete(fn);
+  }, []);
+  return (
+    <div className="toasts" aria-live="assertive">
+      {list.map((t) => (
+        <div key={t.id} className={"toast " + t.type} role={t.type === "error" ? "alert" : "status"}>
+          <span className="ticon">{t.type === "error" ? "!" : t.type === "ok" ? "✓" : "i"}</span>
+          <span className="ttext">{t.text}</span>
+          <button onClick={() => dismiss(t.id)} aria-label="Cerrar">×</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 async function upload(file) {
   let blob;
   try { blob = await resize(file); }
@@ -36,7 +65,7 @@ export default function Admin() {
   const [store, setStore] = useState(null);
   const [db, setDb] = useState(true);
   const [tab, setTab] = useState("productos");
-  const [status, setStatus] = useState("");
+
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [editing, setEditing] = useState(null); // id | "new"
@@ -56,7 +85,7 @@ export default function Admin() {
 
   const persist = useCallback((next) => {
     latest.current = next;
-    setStatus("Guardando…");
+
     clearTimeout(timer.current);
     timer.current = setTimeout(async () => {
       try {
@@ -64,9 +93,8 @@ export default function Admin() {
         const j = await r.json();
         if (r.status === 401) { setAuth(false); return; }
         if (!r.ok) throw new Error(j.error);
-        setStatus("Guardado ✓");
-        setTimeout(() => setStatus((s) => (s === "Guardado ✓" ? "" : s)), 1800);
-      } catch (e) { setStatus("⚠️ No se guardó: " + e.message); }
+        notify("Guardado", "ok");
+      } catch (e) { notify("No se guardó: " + e.message, "error"); }
     }, 450);
   }, []);
 
@@ -102,9 +130,10 @@ export default function Admin() {
 
   return (
     <div className="adm">
+      <Toasts />
       <header className="adm-top">
         <div className="adm-brand"><img src="/marca/filo-horizontal.png" alt="Filo" /> <span>Admin</span></div>
-        <div className="adm-status" aria-live="polite">{status}</div>
+        <div className="adm-status" />
         <div className="adm-actions">
           <a className="btn ghost sm" href="/" target="_blank">Ver tienda</a>
           <button className="btn ghost sm" onClick={async () => { await fetch("/api/admin/logout", { method: "POST" }); setAuth(false); }}>Salir</button>
@@ -199,11 +228,12 @@ function Login({ onOk }) {
   const [pw, setPw] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   return (
     <div className="adm-center">
+      <Toasts />
       <form className="adm-login" onSubmit={async (e) => {
         e.preventDefault(); setBusy(true); setErr("");
         const r = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
         setBusy(false);
-        if (r.ok) onOk(); else setErr("Contraseña incorrecta");
+        if (r.ok) onOk(); else { setErr("Contraseña incorrecta"); notify("Contraseña incorrecta", "error"); }
       }}>
         <img src="/marca/filo-horizontal.png" alt="Filo" />
         <h1>Administrar tienda</h1>
@@ -225,7 +255,7 @@ function Banner({ store, update }) {
   async function add(files) {
     setBusy(true); setErr("");
     try { const urls = []; for (const f of files) urls.push(await upload(f)); setB({ images: [...b.images, ...urls] }); }
-    catch (e) { setErr(e.message); }
+    catch (e) { setErr(e.message); notify(e.message, "error"); }
     setBusy(false);
   }
   const move = (i, d) => { const a = [...b.images]; const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; setB({ images: a }); };
@@ -281,7 +311,7 @@ function Categories({ store, update }) {
             <input defaultValue={c.name} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== c.name) update((s) => { s.categories[i].name = v; return s; }); }} />
             <span className="adm-sub">{count(c.id)} productos</span>
             <button className="btn ghost sm" onClick={() => {
-              if (count(c.id)) return alert(`Primero mueve los ${count(c.id)} productos de "${c.name}" a otra categoría.`);
+              if (count(c.id)) return notify(`Primero mueve los ${count(c.id)} productos de "${c.name}" a otra categoría.`, "error");
               if (confirm(`¿Borrar la categoría "${c.name}"?`)) update((s) => { s.categories.splice(i, 1); return s; });
             }}>Borrar</button>
           </li>
@@ -309,7 +339,7 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
   const busy = !!up;
   const [err, setErr] = useState("");
   const footRef = useRef(null);
-  const showErr = (m) => { setErr(m); setTimeout(() => footRef.current?.scrollIntoView({ block: "end", behavior: "smooth" }), 50); };
+  const showErr = (m) => { setErr(m); notify(m, "error"); };
   const set = (k, v) => setP((x) => ({ ...x, [k]: v }));
   const setColor = (i, k, v) => setP((x) => { const c = [...x.colors]; c[i] = { ...c[i], [k]: v }; return { ...x, colors: c }; });
 
@@ -416,9 +446,9 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
           </div>
         </div>
         <div className="adm-sheet-foot" ref={footRef}>
-          {(busy || err) && (
-            <div className={"foot-msg" + (err && !busy ? " bad" : "")} role="status" aria-live="polite">
-              {busy ? <><span className="spin sm" /> Subiendo foto {Math.min(up.done + 1, up.total)} de {up.total}… espera un momento</> : err}
+          {busy && (
+            <div className="foot-msg" role="status" aria-live="polite">
+              <span className="spin sm" /> Subiendo foto {Math.min(up.done + 1, up.total)} de {up.total}… espera un momento
             </div>
           )}
           {!isNew && <button className="btn ghost sm danger" onClick={() => confirm(`¿Borrar "${p.name}" para siempre? Si solo quieres sacarlo un tiempo, usa "Ocultar".`) && onDelete(p.id)}>Borrar</button>}
