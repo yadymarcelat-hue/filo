@@ -70,6 +70,7 @@ export default function Admin() {
   const [cat, setCat] = useState("");
   const [editing, setEditing] = useState(null); // id | "new"
   const [loadErr, setLoadErr] = useState("");
+  const [editingCat, setEditingCat] = useState(null); // id | "new"
   const timer = useRef(null);
   const latest = useRef(null);
 
@@ -147,6 +148,7 @@ export default function Admin() {
         <button className={tab === "inicio" ? "on" : ""} onClick={() => setTab("inicio")}>Banner de inicio</button>
         <span style={{ flex: 1 }} />
         {tab === "productos" && <button className="btn clay sm" onClick={() => setEditing("new")}>＋ Nuevo producto</button>}
+        {tab === "categorias" && <button className="btn clay sm" onClick={() => setEditingCat("new")}>＋ Nueva categoría</button>}
       </div>
 
       {tab === "productos" && (
@@ -200,7 +202,7 @@ export default function Admin() {
         </main>
       )}
 
-      {tab === "categorias" && <Categories store={store} update={update} />}
+      {tab === "categorias" && <Categories store={store} update={update} editing={editingCat} setEditing={setEditingCat} />}
       {tab === "inicio" && <Banner store={store} update={update} />}
 
       {editing && (
@@ -266,7 +268,7 @@ function Banner({ store, update }) {
     </label>
   );
   return (
-    <main className="adm-main narrow">
+    <main className="adm-main">
       <p className="adm-help">Esto es lo primero que ven al entrar a la tienda. Los cambios se guardan al salir de cada campo.</p>
       <div className="adm-form adm-fieldset">
         <Field k="eyebrow" label="Texto pequeño de arriba" />
@@ -295,37 +297,81 @@ function Banner({ store, update }) {
   );
 }
 
-function Categories({ store, update }) {
-  const [name, setName] = useState("");
+function Categories({ store, update, editing, setEditing }) {
   const count = (id) => store.products.filter((p) => p.category === id).length;
+  const move = (i, to) => update((s) => { const [x] = s.categories.splice(i, 1); s.categories.splice(to, 0, x); return s; });
+  const last = store.categories.length - 1;
   return (
-    <main className="adm-main narrow">
+    <main className="adm-main">
       <p className="adm-help">Las categorías aparecen como botones en la tienda, en este orden. Las que no tienen productos no se muestran.</p>
-      <ul className="adm-cats">
+      <ul className="adm-list">
         {store.categories.map((c, i) => (
-          <li key={c.id}>
+          <li key={c.id} className="adm-row cat">
             <div className="adm-order">
-              <button disabled={i === 0} onClick={() => update((s) => { const [x] = s.categories.splice(i, 1); s.categories.splice(i - 1, 0, x); return s; })}>↑</button>
-              <button disabled={i === store.categories.length - 1} onClick={() => update((s) => { const [x] = s.categories.splice(i, 1); s.categories.splice(i + 1, 0, x); return s; })}>↓</button>
+              <button title="Llevar al inicio" disabled={i === 0} onClick={() => move(i, 0)}>⤒</button>
+              <button title="Subir" disabled={i === 0} onClick={() => move(i, i - 1)}>↑</button>
+              <button title="Bajar" disabled={i === last} onClick={() => move(i, i + 1)}>↓</button>
             </div>
-            <input defaultValue={c.name} onBlur={(e) => { const v = e.target.value.trim(); if (v && v !== c.name) update((s) => { s.categories[i].name = v; return s; }); }} />
-            <span className="adm-sub">{count(c.id)} productos</span>
-            <button className="btn ghost sm" onClick={() => {
-              if (count(c.id)) return notify(`Primero mueve los ${count(c.id)} productos de "${c.name}" a otra categoría.`, "error");
-              if (confirm(`¿Borrar la categoría "${c.name}"?`)) update((s) => { s.categories.splice(i, 1); return s; });
-            }}>Borrar</button>
+            <div className="adm-body">
+              <div className="adm-name"><b>{c.name}</b></div>
+              <div className="adm-sub">{count(c.id)} {count(c.id) === 1 ? "producto" : "productos"}</div>
+            </div>
+            <div className="adm-btns">
+              <button className="btn ghost sm" onClick={() => setEditing(c.id)}>Editar</button>
+              <button className="btn ghost sm" onClick={() => {
+                if (count(c.id)) return notify(`Primero mueve los ${count(c.id)} productos de "${c.name}" a otra categoría.`, "error");
+                if (confirm(`¿Borrar la categoría "${c.name}"?`)) update((s) => { s.categories.splice(i, 1); return s; });
+              }}>Borrar</button>
+            </div>
           </li>
         ))}
       </ul>
-      <form className="adm-addcat" onSubmit={(e) => {
-        e.preventDefault(); const v = name.trim(); if (!v) return;
-        let id = slugify(v); while (store.categories.some((c) => c.id === id)) id += "-2";
-        update((s) => { s.categories.push({ id, name: v }); return s; }); setName("");
-      }}>
-        <input placeholder="Nueva categoría (ej. Camisetas)" value={name} onChange={(e) => setName(e.target.value)} />
-        <button className="btn sm" disabled={!name.trim()}>Agregar</button>
-      </form>
+      {!store.categories.length && <p className="adm-help">Aún no hay categorías. Toca “＋ Nueva categoría” para crear la primera.</p>}
+      {editing && (
+        <CategoryEditor
+          key={editing}
+          store={store}
+          cat={editing === "new" ? null : store.categories.find((c) => c.id === editing)}
+          onClose={() => setEditing(null)}
+          onSave={(name) => {
+            if (editing === "new") {
+              let id = slugify(name); while (store.categories.some((c) => c.id === id)) id += "-2";
+              update((s) => { s.categories.push({ id, name }); return s; });
+            } else update((s) => { s.categories.find((c) => c.id === editing).name = name; return s; });
+            setEditing(null);
+          }}
+        />
+      )}
     </main>
+  );
+}
+
+function CategoryEditor({ store, cat, onClose, onSave }) {
+  const [name, setName] = useState(cat?.name || "");
+  function save(e) {
+    e?.preventDefault();
+    const v = name.trim();
+    if (!v) return notify("Escribe el nombre de la categoría.", "error");
+    if (store.categories.some((c) => c.id !== cat?.id && slugify(c.name) === slugify(v))) return notify(`Ya existe una categoría llamada "${v}".`, "error");
+    onSave(v);
+  }
+  return (
+    <div className="adm-modal" role="dialog" aria-modal="true" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <form className="adm-sheet small" onSubmit={save}>
+        <div className="adm-sheet-head">
+          <h2>{cat ? "Editar categoría" : "Nueva categoría"}</h2>
+          <button type="button" className="x" onClick={onClose} aria-label="Cerrar">×</button>
+        </div>
+        <div className="adm-form">
+          <label>Nombre<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ej. Camisetas" autoFocus /></label>
+        </div>
+        <div className="adm-sheet-foot">
+          <span style={{ flex: 1 }} />
+          <button type="button" className="btn ghost" onClick={onClose}>Cancelar</button>
+          <button className="btn clay">{cat ? "Guardar" : "Crear categoría"}</button>
+        </div>
+      </form>
+    </div>
   );
 }
 

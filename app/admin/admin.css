@@ -13,6 +13,7 @@
 .adm-actions{display:flex;gap:8px}
 .adm-warn{background:#F3E6D3;color:var(--clay-d);font-size:13px;padding:10px 20px}
 .adm-tabs{display:flex;gap:6px;align-items:center;max-width:1100px;margin:18px auto 0;padding:0 20px}
+.adm-tabs>button:not(.btn){white-space:nowrap}
 .adm-tabs>button:not(.btn){border:0;background:none;padding:10px 14px;border-radius:999px;color:var(--ink-2);font-size:15px}
 .adm-tabs>button.on{background:var(--sand);color:var(--ink)}
 .adm-tabs em{font-style:normal;font-size:12px;opacity:.7;margin-left:4px}
@@ -83,7 +84,12 @@
   .adm-thumb{width:52px;height:66px}
   .adm-btns{grid-column:1/-1;flex-direction:row}
   .adm-btns .btn{flex:1}
-  .adm-tabs{padding:0 14px;flex-wrap:wrap}
+  .adm-tabs{padding:0 14px;flex-wrap:wrap;row-gap:10px}
+  .adm-tabs>span{display:none}
+  .adm-tabs>button:not(.btn){padding:8px 10px;font-size:14px}
+  .adm-tabs>.btn{width:100%}
+  .adm-row.cat{grid-template-columns:auto 1fr}
+  .adm-row.cat .adm-btns{grid-column:1/-1}
   .adm-main{padding:12px 14px}
   .adm-filters{flex-direction:column}
   .adm-ecolors li{grid-template-columns:56px 1fr;}
@@ -123,3 +129,7 @@ label.btn.dis{opacity:.45;pointer-events:none}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
 /* Flecha de las listas desplegables */
 .adm select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%237E6A6B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px}
+
+.adm-row.cat{grid-template-columns:auto 1fr auto}
+.adm-sheet.small{max-width:440px}
+@media (max-width:700px){.adm-sheet.small{min-height:auto;border-radius:22px;margin:auto 12px}}
