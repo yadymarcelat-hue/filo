@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useCallback } from "react";
-import { money, slugify, colorHex } from "@/lib/site";
+import { money, slugify, colorHex, colorOf } from "@/lib/site";
 import "./admin.css";
 
 const isOut = (p) => p.soldOut || !p.colors.length || p.colors.every((c) => c.soldOut);
@@ -152,7 +152,7 @@ export default function Admin() {
                     <div className="adm-colors">
                       {p.colors.map((c, i) => (
                         <button key={i} className={"cchip" + (c.soldOut ? " off" : "")} onClick={() => updProduct(p.id, (x) => { x.colors[i].soldOut = !x.colors[i].soldOut; })} title={c.soldOut ? "Agotado: toca para activar" : "Disponible: toca para agotar"}>
-                          <span className="cdot" style={{ background: colorHex(c.name) }} />{c.name}
+                          <span className="cdot" style={{ background: colorOf(c) }} />{c.name}
                         </button>
                       ))}
                     </div>
@@ -375,7 +375,12 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
                     {up?.mode === "color" && up.index === i ? <span className="spin" aria-label="Subiendo" /> : c.image ? <img src={c.image} alt="" /> : <span>＋ Foto</span>}
                     <input type="file" accept="image/*" hidden disabled={busy} onChange={(e) => pick(e, "color", i)} />
                   </label>
-                  <input value={c.name} onChange={(e) => setColor(i, "name", e.target.value)} placeholder="Nombre del color" />
+                  <div className="cname">
+                    <label className="cpick" title="Elegir el color exacto" style={{ background: colorOf(c) }}>
+                      <input type="color" value={/^#[0-9a-f]{6}$/i.test(colorOf(c)) ? colorOf(c) : "#d9cbb9"} onChange={(e) => setColor(i, "hex", e.target.value)} />
+                    </label>
+                    <input value={c.name} onChange={(e) => setColor(i, "name", e.target.value)} placeholder="Nombre del color" />
+                  </div>
                   <label className="check"><input type="checkbox" checked={!!c.soldOut} onChange={(e) => setColor(i, "soldOut", e.target.checked)} /> Agotado</label>
                   <div className="eord">
                     <button type="button" disabled={i === 0} onClick={() => setP((x) => { const a = [...x.colors]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; return { ...x, colors: a }; })}>↑</button>

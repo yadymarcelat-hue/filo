@@ -1,6 +1,6 @@
 "use client";
 import { useState, useMemo } from "react";
-import { money, waLink, colorHex } from "@/lib/site";
+import { money, waLink, colorOf } from "@/lib/site";
 import Placeholder from "./Placeholder";
 
 export default function ProductView({ p, url, catName }) {
@@ -28,7 +28,7 @@ export default function ProductView({ p, url, catName }) {
       <div className="gallery">
         <div className="main">{img
           ? <img src={img} alt={`${p.name}${color ? " color " + color.name : ""}`} width="600" height="750" />
-          : <Placeholder color={colorHex(color?.name || p.colors[0]?.name)} big />}</div>
+          : <Placeholder color={colorOf(color || p.colors[0])} big />}</div>
         {images.length > 1 && (
           <div className="thumbs">
             {images.map((src) => (
@@ -47,7 +47,7 @@ export default function ProductView({ p, url, catName }) {
         <div className="swatches" role="radiogroup" aria-label="Colores">
           {p.colors.map((c, i) => (
             <button key={i} role="radio" aria-checked={sel === i} className={"sw" + (sel === i ? " on" : "") + (c.soldOut ? " off" : "")} onClick={() => pick(i)} title={c.soldOut ? `${c.name} (agotado)` : c.name}>
-              <span className="img" style={c.image ? undefined : { background: colorHex(c.name) }}>{c.image ? <img src={c.image} alt="" loading="lazy" /> : null}</span>
+              <span className="img" style={c.image ? undefined : { background: colorOf(c) }}>{c.image ? <img src={c.image} alt="" loading="lazy" /> : null}</span>
               <small>{c.name}{c.soldOut ? " · agotado" : ""}</small>
             </button>
           ))}
