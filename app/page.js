@@ -4,6 +4,7 @@ import Catalog from "@/components/Catalog";
 import HowToBuy from "@/components/HowToBuy";
 import Reel from "@/components/Reel";
 import BrandPanel from "@/components/BrandPanel";
+import Care from "@/components/Care";
 import { getStore, visible, isSoldOut, mainImage } from "@/lib/store";
 import { site, siteUrl, waLink, money } from "@/lib/site";
 
@@ -65,12 +66,7 @@ export default async function Home() {
 
         <HowToBuy />
 
-        <section className="section">
-          <div className="wrap seo">
-            <h2 style={{ fontSize: 26, marginBottom: 12 }}>Sacos tejidos hechos en Colombia</h2>
-            <p>En Filo tejemos sacos, cardigans, chalecos, chales y chaquetas para mujer con hilo nacional. Cada prenda es talla única, cómoda y pensada para el clima de Bogotá y de toda Colombia. Encuentra sacos tejidos de rayas, rombos, corazones y lunares, cardigans con botones, chalecos tejidos y sacos navideños para regalar.</p>
-          </div>
-        </section>
+        <Care />
       </main>
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

@@ -1,7 +1,7 @@
 // Servidor MCP de la tienda Filo (HTTP, sin estado). Se conecta en Claude con:
 //   https://<tienda>/api/mcp/<MCP_TOKEN>
-import crypto from "crypto";
 import * as cat from "@/lib/catalog";
+import { checkMcpToken, logMcp } from "@/lib/mcp";
 
 export const dynamic = "force-dynamic";
 
@@ -18,11 +18,11 @@ const TOOLS = [
       nombre: { type: "string" }, precio: { type: "number", description: "Precio en pesos colombianos, sin puntos. Ej. 105000" },
       categoria: { type: "string", description: "Nombre de la categoría. Si no existe se crea." },
       colores: { type: "array", description: "Colores disponibles", items: { anyOf: [{ type: "string" }, { type: "object", properties: { nombre: { type: "string" }, foto_url: { type: "string" }, agotado: { type: "boolean" } }, required: ["nombre"] }] } },
-      descripcion: { type: "string" }, banner: { type: "boolean", description: "Mostrar en el banner de inicio" } } } },
-  { name: "editar_producto", description: "Cambia nombre, precio, categoría, descripción, visibilidad, banner o colores de un producto existente.",
+      descripcion: { type: "string" }, banner: { type: "boolean", description: "Mostrar en el banner de inicio" }, nuevo: { type: "boolean", description: "Mostrar la etiqueta Nuevo. Por defecto false." } } } },
+  { name: "editar_producto", description: "Cambia nombre, precio, categoría, descripción, visibilidad, banner, etiqueta Nuevo o colores de un producto existente.",
     inputSchema: { type: "object", required: ["producto"], properties: {
       producto: { type: "string", description: "Producto a editar" }, nombre: { type: "string" }, precio: { type: "number" }, categoria: { type: "string" }, descripcion: { type: "string" },
-      oculto: { type: "boolean", description: "true oculta el producto de la tienda" }, banner: { type: "boolean" },
+      oculto: { type: "boolean", description: "true oculta el producto de la tienda" }, banner: { type: "boolean" }, nuevo: { type: "boolean", description: "Poner o quitar la etiqueta Nuevo" },
       agregar_colores: { type: "array", items: { type: "string" } }, quitar_colores: { type: "array", items: { type: "string" } } } } },
   { name: "crear_categoria", description: "Crea una categoría nueva.", inputSchema: { type: "object", required: ["nombre"], properties: { nombre: { type: "string" } } } },
 ];
@@ -31,13 +31,6 @@ const RUN = {
   listar_productos: cat.listProducts, listar_categorias: cat.listCategories, agotar_producto: cat.setProductSoldOut,
   agotar_color: cat.setColorSoldOut, crear_producto: cat.createProduct, editar_producto: cat.editProduct, crear_categoria: cat.createCategory,
 };
-
-function okToken(t) {
-  const real = process.env.MCP_TOKEN || "";
-  if (real.length < 16 || typeof t !== "string") return false;
-  const a = Buffer.from(t), b = Buffer.from(real);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
 
 async function handle(msg) {
   const { id, method, params } = msg || {};
@@ -53,15 +46,22 @@ async function handle(msg) {
     case "tools/call": {
       const fn = RUN[params?.name];
       if (!fn) return fail(-32602, `Herramienta desconocida: ${params?.name}`);
-      try { return reply({ content: [{ type: "text", text: String(await fn(params.arguments || {})) }] }); }
-      catch (e) { return reply({ content: [{ type: "text", text: e.message }], isError: true }); }
+      const args = params.arguments || {};
+      try {
+        const text = String(await fn(args));
+        if (!params.name.startsWith("listar")) await logMcp({ tool: params.name, args, ok: true, text: text.slice(0, 300) });
+        return reply({ content: [{ type: "text", text }] });
+      } catch (e) {
+        await logMcp({ tool: params.name, args, ok: false, text: e.message.slice(0, 300) });
+        return reply({ content: [{ type: "text", text: e.message }], isError: true });
+      }
     }
     default: return fail(-32601, `Método no soportado: ${method}`);
   }
 }
 
 export async function POST(req, { params }) {
-  if (!okToken(params.token)) return new Response("No encontrado", { status: 404 });
+  if (!(await checkMcpToken(params.token).catch(() => false))) return new Response("No encontrado", { status: 404 });
   let body;
   try { body = await req.json(); } catch { return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "JSON inválido" } }, { status: 400 }); }
   const out = Array.isArray(body) ? (await Promise.all(body.map(handle))).filter(Boolean) : await handle(body);
@@ -70,7 +70,7 @@ export async function POST(req, { params }) {
 }
 
 export async function GET(_req, { params }) {
-  if (!okToken(params.token)) return new Response("No encontrado", { status: 404 });
+  if (!(await checkMcpToken(params.token).catch(() => false))) return new Response("No encontrado", { status: 404 });
   return new Response("Usa POST", { status: 405, headers: { Allow: "POST" } });
 }
 export async function DELETE() { return new Response(null, { status: 405 }); }

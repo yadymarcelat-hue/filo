@@ -2,7 +2,7 @@ import "./globals.css";
 import { Outfit, DM_Sans } from "next/font/google";
 import { site, siteUrl } from "@/lib/site";
 
-const serif = Outfit({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-serif" });
+const serif = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-serif" });
 const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans" });
 
 export const metadata = {
@@ -14,7 +14,7 @@ export const metadata = {
   alternates: { canonical: "/" },
   
 };
-export const viewport = { themeColor: "#F0E5DC" };
+export const viewport = { themeColor: "#FFFFFF" };
 
 export default function RootLayout({ children }) {
   return (

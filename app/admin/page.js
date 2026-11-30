@@ -83,9 +83,18 @@ export default function Admin() {
     setDb(j.db); setStore({ categories: j.categories, products: j.products, settings: j.settings || {} }); setAuth(true);
   }, []);
   useEffect(() => { load(); }, [load]);
+  // Si Claude (MCP) cambió algo, se ve al volver a la pestaña o al cambiar de sección
+  const pending = useRef(false);
+  useEffect(() => {
+    const refresh = () => { if (document.visibilityState === "visible" && !pending.current) load(); };
+    document.addEventListener("visibilitychange", refresh); window.addEventListener("focus", refresh);
+    return () => { document.removeEventListener("visibilitychange", refresh); window.removeEventListener("focus", refresh); };
+  }, [load]);
+  useEffect(() => { if (auth && !pending.current) load(); }, [tab]); // eslint-disable-line
 
   const persist = useCallback((next) => {
     latest.current = next;
+    pending.current = true;
 
     clearTimeout(timer.current);
     timer.current = setTimeout(async () => {
@@ -94,8 +103,9 @@ export default function Admin() {
         const j = await r.json();
         if (r.status === 401) { setAuth(false); return; }
         if (!r.ok) throw new Error(j.error);
+        pending.current = false;
         notify("Guardado", "ok");
-      } catch (e) { notify("No se guardó: " + e.message, "error"); }
+      } catch (e) { pending.current = false; notify("No se guardó: " + e.message, "error"); }
     }, 450);
   }, []);
 
@@ -146,6 +156,7 @@ export default function Admin() {
         <button className={tab === "productos" ? "on" : ""} onClick={() => setTab("productos")}>Productos <em>{store.products.length}</em></button>
         <button className={tab === "categorias" ? "on" : ""} onClick={() => setTab("categorias")}>Categorías <em>{store.categories.length}</em></button>
         <button className={tab === "inicio" ? "on" : ""} onClick={() => setTab("inicio")}>Banner de inicio</button>
+        <button className={tab === "mcp" ? "on" : ""} onClick={() => setTab("mcp")}>Claude (MCP)</button>
         <span style={{ flex: 1 }} />
         {tab === "productos" && <button className="btn clay sm" onClick={() => setEditing("new")}>＋ Nuevo producto</button>}
         {tab === "categorias" && <button className="btn clay sm" onClick={() => setEditingCat("new")}>＋ Nueva categoría</button>}
@@ -176,6 +187,7 @@ export default function Admin() {
                     <div className="adm-name">
                       <b>{p.name}</b>
                       {p.hidden && <span className="tag">Oculto</span>}
+                      {p.nuevo && <span className="tag new">Nuevo</span>}
                       {p.featured && <span className="tag clay">En banner</span>}
                       {out && <span className="tag dark">Agotado</span>}
                     </div>
@@ -204,6 +216,7 @@ export default function Admin() {
 
       {tab === "categorias" && <Categories store={store} update={update} editing={editingCat} setEditing={setEditingCat} />}
       {tab === "inicio" && <Banner store={store} update={update} />}
+      {tab === "mcp" && <McpPanel />}
 
       {editing && (
         <Editor
@@ -292,6 +305,97 @@ function Banner({ store, update }) {
         </div>
         {busy && <div className="adm-help"><span className="spin sm" /> Subiendo fotos… espera un momento</div>}
         {err && <div className="adm-err">{err}</div>}
+      </div>
+    </main>
+  );
+}
+
+const TOOL_LABEL = { agotar_producto: "Agotar / reactivar producto", agotar_color: "Agotar / reactivar color", crear_producto: "Crear producto", editar_producto: "Editar producto", crear_categoria: "Crear categoría" };
+
+function McpPanel() {
+  const [c, setC] = useState(null);
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(async () => {
+    const r = await fetch("/api/admin/mcp", { cache: "no-store" }); const j = await r.json();
+    if (!r.ok) return notify(j.error || "No se pudo cargar el MCP", "error");
+    setC(j);
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  async function act(action, okMsg) {
+    setBusy(true);
+    const r = await fetch("/api/admin/mcp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }) });
+    const j = await r.json(); setBusy(false);
+    if (!r.ok) return notify(j.error || "No se pudo cambiar", "error");
+    setC(j); notify(okMsg, "ok");
+  }
+  async function copy() {
+    try { await navigator.clipboard.writeText(c.url); notify("Dirección copiada", "ok"); }
+    catch { setShow(true); notify("No pude copiar automáticamente: selecciónala y cópiala a mano.", "info"); }
+  }
+  if (!c) return <main className="adm-main"><p className="adm-help"><span className="spin sm" /> Cargando…</p></main>;
+  const masked = c.url ? c.url.replace(/(\/api\/mcp\/filo-)[0-9a-f]+/, "$1••••••••••••") : "";
+  const fmt = (d) => new Date(d).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" });
+  return (
+    <main className="adm-main">
+      <p className="adm-help">Con el MCP le pides a Claude cosas como “agota el color vino del Saco Siena” o “crea el Saco Luna de $110.000” y la tienda se actualiza sola.</p>
+
+      <div className="adm-row mcp">
+        <div className="adm-body">
+          <div className="adm-name"><b>Conexión con Claude</b>{c.enabled ? <span className="tag new">Activa</span> : <span className="tag">Apagada</span>}</div>
+          <div className="adm-sub">{c.enabled ? "Claude puede ver y cambiar productos, colores, precios y categorías." : "Nadie puede usar el MCP mientras esté apagado."}</div>
+        </div>
+        <div className="adm-btns">
+          {c.enabled
+            ? <button className="btn ghost sm" disabled={busy} onClick={() => confirm("¿Apagar la conexión? Claude dejará de poder cambiar la tienda hasta que la prendas otra vez.") && act("off", "Conexión apagada")}>Apagar</button>
+            : <button className="btn sm" disabled={busy} onClick={() => act("on", "Conexión activada")}>Activar</button>}
+        </div>
+      </div>
+
+      {c.enabled && c.url && (
+        <div className="adm-fieldset" style={{ marginTop: 10 }}>
+          <div className="adm-legend">Dirección del conector <small>(es como una contraseña: no la compartas)</small></div>
+          <div className="mcp-url"><code>{show ? c.url : masked}</code></div>
+          <div className="adm-add">
+            <button className="btn sm" onClick={copy}>Copiar dirección</button>
+            <button className="btn ghost sm" onClick={() => setShow((v) => !v)}>{show ? "Ocultar" : "Mostrar"}</button>
+            <button className="btn ghost sm" disabled={busy} onClick={() => confirm("¿Crear una dirección nueva? La actual deja de funcionar y tendrás que actualizar el conector en Claude.") && act("rotate", "Dirección nueva creada. Actualiza el conector en Claude.")}>Cambiar dirección</button>
+          </div>
+          {c.createdAt && <p className="adm-help">Creada el {fmt(c.createdAt)}. Cámbiala si crees que alguien más la tiene.</p>}
+        </div>
+      )}
+
+      <div className="adm-fieldset" style={{ marginTop: 10 }}>
+        <div className="adm-legend">Cómo conectarlo (una sola vez)</div>
+        <ol className="mcp-steps">
+          <li>Toca <b>Activar</b> y luego <b>Copiar dirección</b>.</li>
+          <li>En claude.ai (computador): <b>Settings → Connectors → Add custom connector</b>.</li>
+          <li>Nombre: <b>Filo tienda</b>. URL: pega la dirección. Toca <b>Add</b>.</li>
+          <li>En un chat nuevo, activa <b>Filo tienda</b> en el botón de herramientas y escríbele normal. También funciona en la app del celular.</li>
+        </ol>
+        <div className="adm-legend" style={{ marginTop: 12 }}>Ejemplos</div>
+        <ul className="mcp-ex">
+          <li>“¿Qué productos tengo agotados?”</li>
+          <li>“Agota el Saco Siena” · “Volvió a llegar el Saco Siena”</li>
+          <li>“Agota el color vino del Saco Siena”</li>
+          <li>“Crea el Saco Luna, $110.000, en Sacos, colores beige y negro, con etiqueta Nuevo”</li>
+          <li>“Cámbiale el precio al Saco Siena a 99.000 y quítale la etiqueta Nuevo”</li>
+        </ul>
+        <p className="adm-help">Las fotos se siguen subiendo desde aquí, en Productos → Editar.</p>
+      </div>
+
+      <div className="adm-fieldset" style={{ marginTop: 10 }}>
+        <div className="adm-legend">Lo que Claude ha hecho <small>(últimos cambios)</small> <button className="linkbtn" onClick={load}>Actualizar</button></div>
+        {!c.log.length && <p className="adm-help">Todavía no hay cambios hechos desde Claude.</p>}
+        <ul className="mcp-log">
+          {c.log.map((l, i) => (
+            <li key={i} className={l.ok ? "" : "bad"}>
+              <span className="when">{fmt(l.at)}</span>
+              <b>{TOOL_LABEL[l.tool] || l.tool}</b>
+              <span>{l.text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </main>
   );
@@ -417,7 +521,7 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
     if (isNew) {
       let id = slugify(out.name); const base = id; let n = 2;
       while (store.products.some((x) => x.id === id)) id = `${base}-${n++}`;
-      out.id = id; out.isNew = true;
+      out.id = id;
     }
     onSave(out, isNew);
   }
@@ -486,6 +590,7 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
           </div>
 
           <div className="adm-toggles">
+            <label className="check"><input type="checkbox" checked={!!p.nuevo} onChange={(e) => set("nuevo", e.target.checked)} /> Marcar como “Nuevo” (etiqueta en la tienda)</label>
             <label className="check"><input type="checkbox" checked={!!p.featured} onChange={(e) => set("featured", e.target.checked)} /> Mostrar en el banner de inicio</label>
             <label className="check"><input type="checkbox" checked={!!p.soldOut} onChange={(e) => set("soldOut", e.target.checked)} /> Producto agotado (todos los colores)</label>
             <label className="check"><input type="checkbox" checked={!!p.hidden} onChange={(e) => set("hidden", e.target.checked)} /> Ocultar de la tienda</label>
