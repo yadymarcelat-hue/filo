@@ -13,17 +13,12 @@ export async function Header({ current } = {}) {
         <Link href="/" className="logo" aria-label="Filo, inicio"><img src="/marca/filo-horizontal.png" alt="Filo" width="94" height="35" /></Link>
         <nav aria-label="Principal">
           <Link href="/#tienda">Tienda</Link>
+          {cats.map((c) => (
+            <Link key={c.id} href={`/categoria/${c.id}`} className={current === c.id ? "on" : undefined}>{c.name}</Link>
+          ))}
           <Link href="/#como-comprar">Cómo comprar</Link>
         </nav>
       </div>
-      {!!cats.length && (
-        <nav className="wrap cats top-cats" aria-label="Categorías">
-          <Link href="/#tienda" className={"chip" + (current === "all" ? " on" : "")}>Todo</Link>
-          {cats.map((c) => (
-            <Link key={c.id} href={`/categoria/${c.id}`} className={"chip" + (current === c.id ? " on" : "")}>{c.name}</Link>
-          ))}
-        </nav>
-      )}
     </header>
   );
 }
