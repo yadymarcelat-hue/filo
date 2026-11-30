@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { money, waLink, colorOf, groupColors } from "@/lib/site";
 import Placeholder from "./Placeholder";
 
@@ -11,18 +11,19 @@ export default function ProductView({ p, url, catName }) {
   const color = sel >= 0 ? groups[sel] : null;
   // Fotos: las del color elegido primero, luego las demás
   const allImages = useMemo(() => [...new Set([...groups.flatMap((g) => g.images), ...(p.extraImages || [])])], [groups, p]);
-  const images = color?.images.length ? [...color.images, ...allImages.filter((s) => !color.images.includes(s))] : allImages;
+  // Fotos para navegar: las del color elegido (más las fotos extra del producto)
+  const extra = (p.extraImages || []).filter((s) => !groups.some((g) => g.images.includes(s)));
+  const images = color?.images.length ? [...color.images, ...extra] : allImages;
   const [img, setImg] = useState(groups[firstAvail]?.image || allImages[0]);
 
   function pick(i) {
     setSel(i);
     if (groups[i].image) setImg(groups[i].image);
   }
-  function view(src) {
-    setImg(src);
-    const gi = groups.findIndex((g) => g.images.includes(src));
-    if (gi >= 0 && gi !== sel) setSel(gi);
-  }
+  function view(src) { setImg(src); }
+  const pos = Math.max(0, images.indexOf(img));
+  const go = (d) => images.length > 1 && setImg(images[(pos + d + images.length) % images.length]);
+  const touch = useRef(null);
   const canBuy = !allOut && color && !color.soldOut;
   const msg = color
     ? `Hola Filo 👋 Quiero comprar el *${p.name}* en color *${color.name}* (${money(p.price)}).\n${url}`
@@ -31,9 +32,20 @@ export default function ProductView({ p, url, catName }) {
   return (
     <div className="pd">
       <div className="gallery">
-        <div className="main">{img
-          ? <img src={img} alt={`${p.name}${color ? " color " + color.name : ""}`} width="600" height="750" />
-          : <Placeholder color={colorOf(color || p.colors[0])} big />}</div>
+        <div className="main"
+          onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}>
+          {img
+            ? <img src={img} alt={`${p.name}${color ? " color " + color.name : ""}`} width="600" height="750" />
+            : <Placeholder color={colorOf(color || p.colors[0])} big />}
+          {images.length > 1 && (
+            <>
+              <button className="nav prev" onClick={() => go(-1)} aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg></button>
+              <button className="nav next" onClick={() => go(1)} aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg></button>
+              <span className="count">{pos + 1} / {images.length}</span>
+            </>
+          )}
+        </div>
         {images.length > 1 && (
           <div className="thumbs">
             {images.map((src) => (
