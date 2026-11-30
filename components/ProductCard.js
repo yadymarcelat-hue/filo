@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { money, colorOf } from "@/lib/site";
+import { money, colorOf, groupColors } from "@/lib/site";
 import { isSoldOut, mainImage } from "@/lib/store";
 import Placeholder from "./Placeholder";
 
@@ -16,8 +16,8 @@ export default function ProductCard({ p, priority }) {
       <div className="meta">
         <h3>{p.name}</h3>
         <div className="price">{money(p.price)}</div>
-        <div className="dots" aria-label={`${p.colors.length} colores`}>
-          {p.colors.slice(0, 9).map((c, i) => (
+        <div className="dots" aria-label={`${groupColors(p.colors).length} colores`}>
+          {groupColors(p.colors).slice(0, 9).map((c, i) => (
             <span key={i} className={"dot" + (c.soldOut ? " off" : "")} style={{ background: colorOf(c) }} title={c.name} />
           ))}
         </div>

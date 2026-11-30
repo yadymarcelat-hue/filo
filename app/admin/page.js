@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useCallback } from "react";
-import { money, slugify, colorHex, colorOf } from "@/lib/site";
+import { money, slugify, colorHex, colorOf, groupColors } from "@/lib/site";
 import "./admin.css";
 
 const isOut = (p) => p.soldOut || !p.colors.length || p.colors.every((c) => c.soldOut);
@@ -193,9 +193,9 @@ export default function Admin() {
                     </div>
                     <div className="adm-sub">{money(p.price)} · {catName(p.category)}</div>
                     <div className="adm-colors">
-                      {p.colors.map((c, i) => (
-                        <button key={i} className={"cchip" + (c.soldOut ? " off" : "")} onClick={() => updProduct(p.id, (x) => { x.colors[i].soldOut = !x.colors[i].soldOut; })} title={c.soldOut ? "Agotado: toca para activar" : "Disponible: toca para agotar"}>
-                          <span className="cdot" style={{ background: colorOf(c) }} />{c.name}
+                      {groupColors(p.colors).map((g) => (
+                        <button key={g.key} className={"cchip" + (g.soldOut ? " off" : "")} onClick={() => updProduct(p.id, (x) => { g.idx.forEach((i) => { x.colors[i].soldOut = !g.soldOut; }); })} title={g.soldOut ? "Agotado: toca para activar" : "Disponible: toca para agotar"}>
+                          <span className="cdot" style={{ background: colorOf(g) }} />{g.name}{g.images.length > 1 && <em className="cnum">{g.images.length} fotos</em>}
                         </button>
                       ))}
                     </div>
@@ -547,7 +547,7 @@ function Editor({ store, product, onClose, onSave, onDelete }) {
           <label>Descripción <small>(opcional)</small><textarea rows={3} value={p.description} onChange={(e) => set("description", e.target.value)} placeholder="Ej. Saco tejido de hombros caídos, ideal para clima frío." /></label>
 
           <div className="adm-fieldset">
-            <div className="adm-legend">Colores y fotos</div>
+            <div className="adm-legend">Colores y fotos <small>(¿varias fotos del mismo color? agrégalo otra vez con el mismo nombre)</small></div>
             <ul className="adm-ecolors">
               {p.colors.map((c, i) => (
                 <li key={i}>

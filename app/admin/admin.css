@@ -147,3 +147,4 @@ label.btn.dis{opacity:.45;pointer-events:none}
 .mcp-log li b{color:var(--ink);font-weight:500}
 .mcp-log li.bad b{color:var(--danger)}
 @media (max-width:700px){.mcp-log li{grid-template-columns:1fr;gap:2px}.adm-row.mcp{grid-template-columns:1fr}.adm-row.mcp .adm-btns{grid-column:auto}}
+.cnum{font-style:normal;font-size:11px;color:var(--ink-2);margin-left:4px}

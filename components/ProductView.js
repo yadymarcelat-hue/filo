@@ -1,22 +1,27 @@
 "use client";
 import { useState, useMemo } from "react";
-import { money, waLink, colorOf } from "@/lib/site";
+import { money, waLink, colorOf, groupColors } from "@/lib/site";
 import Placeholder from "./Placeholder";
 
 export default function ProductView({ p, url, catName }) {
-  const allOut = p.soldOut || p.colors.every((c) => c.soldOut);
-  const firstAvail = Math.max(0, p.colors.findIndex((c) => !c.soldOut));
+  const groups = useMemo(() => groupColors(p.colors), [p]);
+  const allOut = p.soldOut || groups.every((g) => g.soldOut);
+  const firstAvail = Math.max(0, groups.findIndex((g) => !g.soldOut));
   const [sel, setSel] = useState(allOut ? -1 : firstAvail);
-  const images = useMemo(() => {
-    const arr = p.colors.map((c) => c.image).filter(Boolean);
-    return [...new Set([...arr, ...(p.extraImages || [])])];
-  }, [p]);
-  const [img, setImg] = useState(p.colors[firstAvail]?.image || images[0]);
-  const color = sel >= 0 ? p.colors[sel] : null;
+  const color = sel >= 0 ? groups[sel] : null;
+  // Fotos: las del color elegido primero, luego las demás
+  const allImages = useMemo(() => [...new Set([...groups.flatMap((g) => g.images), ...(p.extraImages || [])])], [groups, p]);
+  const images = color?.images.length ? [...color.images, ...allImages.filter((s) => !color.images.includes(s))] : allImages;
+  const [img, setImg] = useState(groups[firstAvail]?.image || allImages[0]);
 
   function pick(i) {
     setSel(i);
-    setImg(p.colors[i].image || (images.length ? img : ""));
+    if (groups[i].image) setImg(groups[i].image);
+  }
+  function view(src) {
+    setImg(src);
+    const gi = groups.findIndex((g) => g.images.includes(src));
+    if (gi >= 0 && gi !== sel) setSel(gi);
   }
   const canBuy = !allOut && color && !color.soldOut;
   const msg = color
@@ -32,7 +37,7 @@ export default function ProductView({ p, url, catName }) {
         {images.length > 1 && (
           <div className="thumbs">
             {images.map((src) => (
-              <button key={src} className={src === img ? "on" : ""} onClick={() => setImg(src)} aria-label="Ver foto"><img src={src} alt="" loading="lazy" /></button>
+              <button key={src} className={src === img ? "on" : ""} onClick={() => view(src)} aria-label="Ver foto"><img src={src} alt="" loading="lazy" /></button>
             ))}
           </div>
         )}
@@ -45,7 +50,7 @@ export default function ProductView({ p, url, catName }) {
 
         <div className="label">Color{color && <b>{color.name}</b>}</div>
         <div className="swatches" role="radiogroup" aria-label="Colores">
-          {p.colors.map((c, i) => (
+          {groups.map((c, i) => (
             <button key={i} role="radio" aria-checked={sel === i} className={"sw" + (sel === i ? " on" : "") + (c.soldOut ? " off" : "")} onClick={() => pick(i)} title={c.soldOut ? `${c.name} (agotado)` : c.name}>
               <span className="img" style={c.image ? undefined : { background: colorOf(c) }}>{c.image ? <img src={c.image} alt="" loading="lazy" /> : null}</span>
               <small>{c.name}{c.soldOut ? " · agotado" : ""}</small>
