@@ -65,7 +65,7 @@ export default function ProductView({ p, url, catName }) {
           {groups.map((c, i) => (
             <button key={i} role="radio" aria-checked={sel === i} className={"sw" + (sel === i ? " on" : "") + (c.soldOut ? " off" : "")} onClick={() => pick(i)} title={c.soldOut ? `${c.name} (agotado)` : c.name}>
               <span className="img" style={c.image ? undefined : { background: colorOf(c) }}>{c.image ? <img src={c.image} alt="" loading="lazy" /> : null}</span>
-              <small>{c.name}{c.soldOut ? " · agotado" : ""}</small>
+              <small>{c.name}</small>{c.soldOut && <span className="out">Agotado</span>}
             </button>
           ))}
         </div>

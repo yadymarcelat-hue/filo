@@ -1,7 +1,8 @@
 // Servidor MCP de la tienda Filo (HTTP, sin estado). Se conecta en Claude con:
 //   https://<tienda>/api/mcp/<MCP_TOKEN>
 import * as cat from "@/lib/catalog";
-import { checkMcpToken, logMcp } from "@/lib/mcp";
+import { checkMcpToken, logMcp, createUpload } from "@/lib/mcp";
+import { savePhoto, fromBase64 } from "@/lib/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -25,12 +26,34 @@ const TOOLS = [
       oculto: { type: "boolean", description: "true oculta el producto de la tienda" }, banner: { type: "boolean" }, nuevo: { type: "boolean", description: "Poner o quitar la etiqueta Nuevo" },
       agregar_colores: { type: "array", items: { type: "string" } }, quitar_colores: { type: "array", items: { type: "string" } } } } },
   { name: "crear_categoria", description: "Crea una categoría nueva.", inputSchema: { type: "object", required: ["nombre"], properties: { nombre: { type: "string" } } } },
+  { name: "subir_fotos", description: "Agrega fotos a un producto (a un color o a las fotos generales). Si tienes el archivo de la foto, mándalo en base64 en 'fotos'. Si no puedes mandar el archivo (por ejemplo, la persona te pegó la foto en el chat), llama sin 'fotos': te devuelvo un enlace temporal donde la persona elige las fotos desde su celular o computador y quedan guardadas en ese producto y color. Dale ese enlace tal cual.",
+    inputSchema: { type: "object", required: ["producto"], properties: {
+      producto: { type: "string", description: "Producto al que van las fotos" },
+      color: { type: "string", description: "Color al que van las fotos (opcional). Sin color, van a las fotos generales del producto." },
+      fotos: { type: "array", description: "Opcional: archivos de foto (JPG, PNG o WEBP, máx. 8 MB c/u) en base64.", items: { type: "string", description: "Contenido del archivo en base64 (puede venir como data:image/...;base64,...)" } } } } },
 ];
 
 const RUN = {
   listar_productos: cat.listProducts, listar_categorias: cat.listCategories, agotar_producto: cat.setProductSoldOut,
-  agotar_color: cat.setColorSoldOut, crear_producto: cat.createProduct, editar_producto: cat.editProduct, crear_categoria: cat.createCategory,
+  agotar_color: cat.setColorSoldOut, crear_producto: cat.createProduct, editar_producto: cat.editProduct, crear_categoria: cat.createCategory, subir_fotos: uploadPhotos,
 };
+
+async function uploadPhotos({ producto, color, fotos }) {
+  const t = await cat.resolvePhotoTarget({ producto, color });
+  const where = `${t.productName}${t.color ? ` · ${t.color}` : " (fotos generales)"}`;
+  if (Array.isArray(fotos) && fotos.length) {
+    const urls = [];
+    for (const [i, f] of fotos.entries()) {
+      try { urls.push(await savePhoto(fromBase64(typeof f === "string" ? f : f?.base64 || f?.datos))); }
+      catch (e) { throw new Error(`Foto ${i + 1}: ${e.message}${urls.length ? ` (las ${urls.length} anteriores no se guardaron en el producto)` : ""}`); }
+    }
+    return cat.attachPhotos({ productId: t.productId, color: t.color, urls });
+  }
+  const up = await createUpload(t);
+  return `Enlace para subir fotos a ${where} (sirve ${up.minutes} minutos):\n${up.url}\n\nÁbrelo, elige las fotos desde el celular o el computador y quedan guardadas solas en ese producto y color.`;
+}
+
+const slim = (a) => (Array.isArray(a?.fotos) ? { ...a, fotos: `${a.fotos.length} archivo(s)` } : a);
 
 async function handle(msg) {
   const { id, method, params } = msg || {};
@@ -49,10 +72,10 @@ async function handle(msg) {
       const args = params.arguments || {};
       try {
         const text = String(await fn(args));
-        if (!params.name.startsWith("listar")) await logMcp({ tool: params.name, args, ok: true, text: text.slice(0, 300) });
+        if (!params.name.startsWith("listar")) await logMcp({ tool: params.name, args: slim(args), ok: true, text: text.slice(0, 300) });
         return reply({ content: [{ type: "text", text }] });
       } catch (e) {
-        await logMcp({ tool: params.name, args, ok: false, text: e.message.slice(0, 300) });
+        await logMcp({ tool: params.name, args: slim(args), ok: false, text: e.message.slice(0, 300) });
         return reply({ content: [{ type: "text", text: e.message }], isError: true });
       }
     }
