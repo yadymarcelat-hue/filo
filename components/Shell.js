@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { site, waLink } from "@/lib/site";
+import { getStore } from "@/lib/store";
 
-export function Header() {
+// Encabezado con las categorías siempre arriba (las que tienen productos visibles)
+export async function Header({ current } = {}) {
+  const store = await getStore().catch(() => null);
+  const used = new Set((store?.products || []).filter((p) => !p.hidden).map((p) => p.category));
+  const cats = (store?.categories || []).filter((c) => used.has(c.id));
   return (
     <header className="top">
       <div className="wrap">
@@ -10,8 +15,15 @@ export function Header() {
           <Link href="/#tienda">Tienda</Link>
           <Link href="/#como-comprar">Cómo comprar</Link>
         </nav>
-        <a className="btn clay wa-top" href={waLink("Hola Filo 👋 quiero información sobre sus sacos tejidos")} target="_blank" rel="noopener">WhatsApp</a>
       </div>
+      {!!cats.length && (
+        <nav className="wrap cats top-cats" aria-label="Categorías">
+          <Link href="/#tienda" className={"chip" + (current === "all" ? " on" : "")}>Todo</Link>
+          {cats.map((c) => (
+            <Link key={c.id} href={`/categoria/${c.id}`} className={"chip" + (current === c.id ? " on" : "")}>{c.name}</Link>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
