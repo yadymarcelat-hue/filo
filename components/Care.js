@@ -7,14 +7,6 @@ const I = {
       <path d="M3 6.4c1.5 0 1.5-1.2 3-1.2s1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2 1.5-1.2 3-1.2 1.5 1.2 3 1.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </>
   ),
-  accesorios: (
-    <>
-      <rect x="8.2" y="1.8" width="7.6" height="5" rx="1.4" />
-      <rect x="8.2" y="17.2" width="7.6" height="5" rx="1.4" />
-      <circle cx="12" cy="12" r="6.6" />
-      <path d="M12 8.6V12l2.4 1.6" fill="none" stroke={BG} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </>
-  ),
   remojo: (
     <>
       <path d="M12 2.4c3.7 4.6 6.3 8 6.3 11.2a6.3 6.3 0 0 1-12.6 0c0-3.2 2.6-6.6 6.3-11.2Z" />
@@ -45,53 +37,38 @@ const I = {
   plancha: (
     <>
       <path d="M8.2 4.2h7.6a1 1 0 0 1 0 2H10v1.9h3.4a7.6 7.6 0 0 1 7.6 7.6v2.1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1.3a8.4 8.4 0 0 1 6.2-8.1V4.2Z" />
-      <circle cx="12.6" cy="14.6" r="1.4" fill={BG} />
-    </>
-  ),
-  doblar: (
-    <>
-      <rect x="3" y="14.6" width="18" height="5.6" rx="1.6" />
-      <rect x="4.6" y="8.4" width="14.8" height="5" rx="1.5" />
-      <path d="M7 7.2V5.6c0-.9.7-1.6 1.6-1.6h6.8c.9 0 1.6.7 1.6 1.6v1.6Z" />
+      <path d="M3 3l18 18" stroke={BG} strokeWidth="4.2" strokeLinecap="round" />
+      <path d="M3 3l18 18" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
     </>
   ),
 };
 
 const TIPS = [
-  { i: "lavado", t: "Lavado suave", d: "A mano o en ciclo delicado, con detergente suave." },
-  { i: "accesorios", t: "Ojo con los accesorios", d: "Bolsos, joyas y relojes pueden enganchar y sacar hebras." },
-  { i: "remojo", t: "Sin remojo", d: "Evita dejar tus prendas en remojo." },
-  { i: "cloro", t: "Nada de cloro", d: "No uses cloro ni productos blanqueadores." },
-  { i: "retorcer", t: "Sin retorcer", d: "Retira el exceso de agua presionando con suavidad." },
-  { i: "secado", t: "Seca a la sombra", d: "Sin secadora: déjalas secar al aire libre, a la sombra." },
-  { i: "plancha", t: "Plancha suave", d: "Solo si hace falta, a baja temperatura y sin calor directo." },
-  { i: "doblar", t: "Guárdalas dobladas", d: "Colgarlas por mucho tiempo las deforma. Dóblalas y te durarán más.", special: true },
+  { i: "lavado", t: "Lavado suave", d: "A mano o en ciclo delicado" },
+  { i: "remojo", t: "No dejar en remojo", d: "Lávalas y sácalas enseguida" },
+  { i: "cloro", t: "Sin cloro", d: "Ni blanqueadores" },
+  { i: "retorcer", t: "Sin retorcer", d: "Presiona para quitar el agua" },
+  { i: "secado", t: "Secar a la sombra", d: "Al aire libre, sin secadora" },
+  { i: "plancha", t: "No planchar", d: "El calor daña el tejido" },
 ];
 
 export default function Care() {
   return (
     <section className="section care" id="cuidado" aria-labelledby="cuidado-t">
       <div className="wrap">
-        <div className="section-head">
-          <div>
-            <div className="eyebrow">Cuidado</div>
-            <h2 id="cuidado-t">Cuida tus tejidos</h2>
-            <p>Con estos cuidados tus sacos tejidos se mantienen suaves y con su forma por mucho más tiempo.</p>
-          </div>
-        </div>
-        <div className="care-grid">
-          {TIPS.map((x) => (
-            <div key={x.i} className={"care-card" + (x.special ? " special" : "")}>
-              <span className="care-ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">{I[x.i]}</svg>
-              </span>
-              <div>
-                {x.special && <div className="care-tag">Consejo especial</div>}
-                <h3>{x.t}</h3>
-                <p>{x.d}</p>
-              </div>
-            </div>
-          ))}
+        <div className="care-box">
+          <h2 id="cuidado-t">Cuida tus tejidos</h2>
+          <ul className="care-row">
+            {TIPS.map((x) => (
+              <li key={x.i}>
+                <span className="care-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">{I[x.i]}</svg>
+                </span>
+                <b>{x.t}</b>
+                <small>{x.d}</small>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
