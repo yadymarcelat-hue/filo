@@ -23,7 +23,7 @@ export default async function CategoryPage({ params }) {
   const products = visible(store).filter((p) => p.category === cat.id);
   return (
     <>
-      <Header />
+      <Header current={cat.id} />
       <main className="section" style={{ paddingTop: 30 }}>
         <div className="wrap">
           <div className="section-head"><div><h1 style={{ fontSize: "clamp(32px,4vw,48px)" }}>{s.title}</h1><p>{s.text}</p></div></div>

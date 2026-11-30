@@ -48,7 +48,7 @@ export default async function ProductPage({ params }) {
   };
   return (
     <>
-      <Header />
+      <Header current={p.category} />
       <main className="wrap">
         <div className="crumbs"><Link href="/">Inicio</Link> / {cat ? <Link href={`/categoria/${cat.id}`}>{cat.name}</Link> : "Tienda"} / {p.name}</div>
         <ProductView p={p} url={url} catName={cat?.name} />

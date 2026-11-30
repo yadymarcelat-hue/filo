@@ -19,6 +19,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top .logo img{height:38px;width:auto}
 .top nav{display:flex;gap:22px;font-size:14px;color:var(--ink-2)}
 .top nav a:hover{color:var(--ink)}
+.top nav.top-cats{display:flex;justify-content:flex-start;height:auto;gap:8px;padding:0 20px 10px;font-size:14px}
+.top-cats .chip{padding:7px 16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;transition:background .2s,transform .1s}
 .btn:hover{background:#432F32}
 .btn:active{transform:scale(.98)}
@@ -26,7 +28,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)} .btn.ghost:hover{background:var(--sand)}
 .btn.sm{padding:8px 14px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.wa-top{font-size:14px;padding:9px 16px}
 
 /* Hero */
 .hero{padding:28px 0 8px}
@@ -128,6 +129,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 @media (max-width:520px){
   .wrap{padding:0 16px}
+  .top nav.top-cats{padding:0 16px 10px}
   .hero{padding-top:18px}
   .hero p{font-size:16px}
   .reel{height:300px;gap:8px}

@@ -34,7 +34,7 @@ export default async function Home() {
 
   return (
     <>
-      <Header />
+      <Header current="all" />
       <main>
         <section className="hero">
           <div className="wrap hero-grid">
@@ -57,7 +57,6 @@ export default async function Home() {
             <div className="section-head">
               <div>
                 <h2>La colección</h2>
-                <p>Sacos tejidos para mujer, cardigans, chalecos y chaquetas. Elige tu color y compra por WhatsApp.</p>
               </div>
             </div>
             {products.length ? <Catalog store={store} products={products} /> : <p className="hint">Estamos preparando la colección. Mientras tanto, escríbenos por WhatsApp para ver lo disponible.</p>}
