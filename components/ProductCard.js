@@ -11,7 +11,7 @@ export default function ProductCard({ p, priority }) {
         {mainImage(p)
           ? <img src={mainImage(p)} alt={`${p.name} tejido en hilo nacional`} loading={priority ? "eager" : "lazy"} width="400" height="500" />
           : <Placeholder color={colorOf(p.colors.find((c) => !c.soldOut) || p.colors[0])} />}
-        {out ? <span className="badge out">Agotado</span> : p.isNew ? <span className="badge">Nuevo</span> : null}
+        {out ? <span className="badge out">Agotado</span> : p.nuevo ? <span className="badge new">Nuevo</span> : null}
       </div>
       <div className="meta">
         <h3>{p.name}</h3>

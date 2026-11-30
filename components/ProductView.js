@@ -68,6 +68,7 @@ export default function ProductView({ p, url, catName }) {
             <li>Envíos a toda Colombia por transportadora, con guía de rastreo.</li>
             <li>Envío gratis en compras desde $250.000.</li>
             <li>Pago por Nequi o Daviplata.</li>
+            <li>Lávalo a mano o en ciclo delicado y sécalo a la sombra. <a href="/#cuidado" style={{ textDecoration: "underline" }}>Ver todos los cuidados</a></li>
           </ul>
         </div>
       </div>

@@ -12,12 +12,17 @@ Entra a `https://<tu-tienda>/admin` con la contraseña `ADMIN_PASSWORD`.
 Todo se guarda solo ("Guardado ✓") y la tienda se actualiza al instante.
 
 ## Puesta en marcha (una sola vez)
-1. Supabase (proyecto gestor-tareas) > SQL Editor: pegar y correr `supabase/filo.sql`.
+1. Supabase (proyecto **filo**) > SQL Editor: correr en orden los archivos de `supabase/` (`1-tabla-y-fotos.sql`, `2-permisos.sql`, …). Cada consulta nueva que se ejecute se guarda ahí con el siguiente número.
 2. Vercel > Add New > Project > importar el repo `filo`.
 3. Variables de entorno (Settings > Environment Variables): ver `.env.example`.
-   Las tres de Supabase son las mismas de gestor-tareas; `ADMIN_PASSWORD` la inventas tú.
+   Las tres de Supabase salen del proyecto filo (Settings > API Keys y Data API); `ADMIN_PASSWORD` la inventas tú.
 4. Deploy.
 
 ## Notas
-- El catálogo inicial (54 productos) sale de `data/catalogo.json` y las fotos de `public/catalogo/` (recortadas del video de Canva, en baja resolución). Al guardar el primer cambio en el admin, el catálogo pasa a vivir en Supabase (`filo_store`). Las fotos nuevas se suben al bucket `filo`.
-- Probar en local: `npm install && npm run dev` (contraseña local: `filo-local`; los cambios se guardan en `data/local-store.json`).
+- La tienda arranca vacía con 6 categorías (definidas en `lib/store.js`). Todo lo que se guarda en el admin vive en Supabase (`filo_store`) y las fotos en el bucket `filo`.
+- Probar en local: `npm install && npm run dev` (contraseña local: `filo-local`; los cambios se guardan en `.local-store.json`).
+
+## MCP (administrar desde Claude)
+Se maneja desde el admin, pestaña **Claude (MCP)**: activar/apagar, copiar la dirección del conector, cambiarla y ver lo que Claude ha hecho.
+Herramientas: `listar_productos`, `listar_categorias`, `agotar_producto`, `agotar_color`, `crear_producto`, `editar_producto`, `crear_categoria`.
+La configuración se guarda en Supabase (fila `mcp` de `filo_store`); por eso la tabla es privada (`supabase/3-solo-servidor.sql`).
