@@ -26,7 +26,7 @@ export default async function CategoryPage({ params }) {
       <Header current={cat.id} />
       <main className="section" style={{ paddingTop: 30 }}>
         <div className="wrap">
-          <div className="section-head"><div><h1 style={{ fontSize: "clamp(32px,4vw,48px)" }}>{s.title}</h1><p>{s.text}</p></div></div>
+          <div className="section-head"><div><h1 style={{ fontSize: "clamp(32px,4vw,48px)" }}>{s.title}</h1></div></div>
           <Catalog store={store} current={cat.id} products={products} />
         </div>
       </main>
